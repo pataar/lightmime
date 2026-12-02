@@ -938,7 +938,8 @@ fn heading(theme: Theme, text: &'static str) -> gpui::Div {
         .child(text.to_uppercase())
 }
 
-/// Version, author and links to the docs and the source, below the settings.
+/// Version, author and links to the docs and the source, below the settings. The source link
+/// asks for a star in passing: no prompt or banner, just the label.
 fn render_about(theme: Theme) -> impl IntoElement {
     div()
         .flex()
@@ -955,7 +956,7 @@ fn render_about(theme: Theme) -> impl IntoElement {
         ))
         .child(link(theme, "Docs", env!("CARGO_PKG_HOMEPAGE")))
         .child("·")
-        .child(link(theme, "GitHub", env!("CARGO_PKG_REPOSITORY")))
+        .child(link(theme, "Star on GitHub", env!("CARGO_PKG_REPOSITORY")))
 }
 
 fn link(theme: Theme, label: &'static str, url: &'static str) -> impl IntoElement {
