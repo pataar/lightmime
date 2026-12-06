@@ -53,3 +53,36 @@ for more detail.
 Run either the service or the window, not both: only one of them can stream to the area. lightmime enforces this: while
 the service runs, `lightmime gui` exits with an error instead of starting a second copy. Start, stop and check the service from a script or a
 keybinding with `lightmime start`, `stop`, `toggle` and `status` (see the [CLI reference](cli.md#controlling-a-running-lightmime)).
+
+## Sync only while a program runs
+
+lightmime does not watch for programs itself, but `lightmime start` and `lightmime stop` can wrap one. Keep lightmime
+running, in the tray or as the service above, and answer the screen picker once beforehand. With the Flatpak, write
+`flatpak run io.github.pataar.lightmime` instead of `lightmime`, or [link the command](install.md#flatpak); if it is not
+found, use its full path.
+
+For a Steam game, set its launch options (**Properties → General**) to:
+
+```sh
+lightmime start; %command%; lightmime stop
+```
+
+For every game that uses [GameMode](https://github.com/FeralInteractive/gamemode), add this to `~/.config/gamemode.ini`:
+
+```ini
+[custom]
+start=lightmime start
+end=lightmime stop
+```
+
+For any other program, use a small script, here for mpv:
+
+```sh
+#!/bin/sh
+lightmime start
+mpv "$@"
+lightmime stop
+```
+
+`lightmime stop` always stops syncing, also when you started it by hand or another wrapped program is still running.
+A program that hands over to another process and exits, as some game launchers do, stops the sync too early.
