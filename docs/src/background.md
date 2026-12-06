@@ -53,3 +53,5 @@ for more detail.
 Run either the service or the window, not both: only one of them can stream to the area. lightmime enforces this: while
 the service runs, `lightmime gui` exits with an error instead of starting a second copy. Start, stop and check the service from a script or a
 keybinding with `lightmime start`, `stop`, `toggle` and `status` (see the [CLI reference](cli.md#controlling-a-running-lightmime)).
+
+To sync only during a game or film, see [Sync with games and apps](games.md).

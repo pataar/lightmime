@@ -30,11 +30,18 @@ flatpak install --user lightmime io.github.pataar.lightmime
 ```
 
 `flatpak run io.github.pataar.lightmime` opens the window; with arguments it is the `lightmime` command, for example
-`flatpak run io.github.pataar.lightmime areas`. A shell alias saves typing:
+`flatpak run io.github.pataar.lightmime areas`.
 
-```sh
-alias lightmime='flatpak run io.github.pataar.lightmime'
-```
+> [!TIP]
+> Link the command Flatpak exports to get a plain `lightmime`, which also works in scripts and keybindings:
+>
+> ```sh
+> mkdir -p ~/.local/bin
+> ln -s ~/.local/share/flatpak/exports/bin/io.github.pataar.lightmime ~/.local/bin/lightmime
+> ```
+>
+> `~/.local/bin` has to be on your `PATH`. For a system-wide install, link
+> `/var/lib/flatpak/exports/bin/io.github.pataar.lightmime` instead.
 
 The Flatpak keeps its config in `~/.var/app/io.github.pataar.lightmime/config/lightmime/`. It may use the network
 (to reach the bridge and, if enabled, the MQTT broker), the display and the GPU. Screen capture needs no extra

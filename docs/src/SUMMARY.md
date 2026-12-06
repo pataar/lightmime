@@ -8,6 +8,7 @@
 - [Window and tray](gui.md)
 - [Tuning](tuning.md)
 - [Running in the background](background.md)
+- [Sync with games and apps](games.md)
 - [Hyprland and Omarchy](hyprland.md)
 - [Home Assistant](home-assistant.md)
 - [Configuration](configuration.md)
