@@ -61,7 +61,7 @@ Run a colour sweep over the area's lights without capturing the screen, to [chec
 These talk to the lightmime that is running, as `lightmime gui` or `lightmime run`, over the session bus. They need no
 config file and fail with an error when lightmime is not running. They are meant for keybindings and status bars; see
 [Hyprland and Omarchy](hyprland.md) for examples and the D-Bus interface behind them. To sync only during a game or
-film, see [Sync only while a program runs](background.md#sync-only-while-a-program-runs).
+film, see [Sync with games and apps](games.md).
 
 | Command | |
 |---|---|
