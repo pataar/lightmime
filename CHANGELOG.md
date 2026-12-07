@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.1](https://github.com/pataar/lightmime/compare/v0.7.0...v0.7.1) - 2026-12-06
+
+### Added
+
+- *(gui)* ask for a GitHub star in the footer link ([#60](https://github.com/pataar/lightmime/pull/60))
+
+### Other
+
+- update Cargo.lock dependencies
+
 ## [0.7.0](https://github.com/pataar/lightmime/compare/v0.6.0...v0.7.0) - 2026-11-18
 
 ### Added
