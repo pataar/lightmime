@@ -10,6 +10,7 @@
 - [Running in the background](background.md)
 - [Sync with games and apps](games.md)
 - [Hyprland and Omarchy](hyprland.md)
+- [SteamOS and gamescope](steamos.md)
 - [Home Assistant](home-assistant.md)
 - [Configuration](configuration.md)
 - [CLI reference](cli.md)
