@@ -375,6 +375,7 @@ async fn run(
                 store: std::sync::Arc::new(settings::FileStore(config_path)),
                 runtime: tokio::runtime::Handle::current(),
                 device_name: device_name(),
+                version: env!("CARGO_PKG_VERSION").to_owned(),
                 hidden,
                 show_requests: show_rx,
                 quit_signal: Box::pin(shutdown_signal()),

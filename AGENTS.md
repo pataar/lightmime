@@ -192,8 +192,12 @@ runtime also `gst-plugin-pipewire` and an xdg-desktop-portal backend.
 ## Releasing
 
 release-plz (`release-plz.toml`, `.github/workflows/release-plz.yml`) keeps a
-release PR open that bumps the shared version and writes CHANGELOG.md from the
-Conventional Commit titles. Merging it makes release-plz publish the three
+release PR open that bumps the versions and writes CHANGELOG.md from the
+Conventional Commit titles. The binary's version (in `crates/lightmime/Cargo.toml`, the
+one tagged and shown everywhere) is semver for the public contracts above (D-Bus, MQTT,
+`status --waybar`, config file): mark a break in those with `!`, and only those.
+`lightmime-core` and `lightmime-gui` have their own versions and stay 0.x; their Rust
+API has no outside users, and cargo-semver-checks bumps their minor version on a break. Merging it makes release-plz publish the three
 crates to crates.io (core, gui, then the binary; trusted publishing via OIDC)
 and push the `vX.Y.Z` tag (with `RELEASE_PLZ_TOKEN`, so the tag starts workflows). `release.yml` checks
 the tag matches, builds the tarballs and Flatpak bundles (x86_64, aarch64),

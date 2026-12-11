@@ -36,6 +36,8 @@ fn screenshots() {
         store: Arc::new(NoStore),
         runtime: runtime.handle().clone(),
         device_name: "lightmime#demo".into(),
+        // Below the part of the window the screenshots show.
+        version: env!("CARGO_PKG_VERSION").into(),
         bridge: Arc::new(Mutex::new(BridgeConfig::default())),
     };
     let out = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../docs/src/images");

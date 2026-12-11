@@ -1,6 +1,8 @@
 [package]
 name = "lightmime"
-version.workspace = true
+# The app's version: semver for what users rely on (D-Bus, MQTT entities, `status --waybar`, the config file).
+# lightmime-core and lightmime-gui have their own, as libraries without a stable API.
+version = "1.0.0"
 authors.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -24,7 +26,7 @@ dirs = "7.0.0"
 futures-util = { version = "0.3.34", default-features = false }
 hostname = "0.4.2"
 lightmime-core = { version = "0.7.1", path = "../lightmime-core" }
-lightmime-gui = { version = "0.7.1", path = "../lightmime-gui", optional = true }
+lightmime-gui = { version = "0.8.0", path = "../lightmime-gui", optional = true }
 openssl = "0.10.81"
 # OpenSSL is linked for the DTLS stream anyway; rustls would add a second TLS stack.
 rumqttc = { version = "0.25.1", default-features = false, features = ["use-native-tls"] }

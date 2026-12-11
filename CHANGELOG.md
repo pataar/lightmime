@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0](https://github.com/pataar/lightmime/compare/v0.7.1...v1.0.0) - 2026-12-11
+
+### Other
+
+- declare 1.0: the D-Bus interface, Home Assistant entities, `lightmime status --waybar` output and config file are stable
+
 ## [0.7.1](https://github.com/pataar/lightmime/compare/v0.7.0...v0.7.1) - 2026-12-06
 
 ### Added

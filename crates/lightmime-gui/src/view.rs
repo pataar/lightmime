@@ -718,7 +718,7 @@ impl Render for MainView {
             .when(paired, |this| this.child(self.render_areas(theme, cx)))
             .child(self.render_sliders(theme, cx))
             .child(self.render_general(theme, cx))
-            .child(render_about(theme))
+            .child(render_about(theme, &self.shared.version))
             .into_any_element();
         div()
             .size_full()
@@ -940,19 +940,16 @@ fn heading(theme: Theme, text: &'static str) -> gpui::Div {
 
 /// Version, author and links to the docs and the source, below the settings. The source link
 /// asks for a star in passing: no prompt or banner, just the label.
-fn render_about(theme: Theme) -> impl IntoElement {
+fn render_about(theme: Theme, version: &str) -> impl IntoElement {
     div()
         .flex()
         .justify_center()
         .gap_1()
         .text_xs()
         .text_color(theme.muted)
-        .child(concat!(
-            "lightmime ",
-            env!("CARGO_PKG_VERSION"),
-            " · ",
-            env!("CARGO_PKG_AUTHORS"),
-            " ·"
+        .child(format!(
+            "lightmime {version} · {} ·",
+            env!("CARGO_PKG_AUTHORS")
         ))
         .child(link(theme, "Docs", env!("CARGO_PKG_HOMEPAGE")))
         .child("·")
