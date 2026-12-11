@@ -1,3 +1,6 @@
+<!-- title: Install lightmime on Linux: Flatpak, binary or Cargo - lightmime -->
+<!-- description: Install lightmime from its Flatpak repository, a release tarball, crates.io or source, on x86_64 and aarch64, with the packages each Linux distribution needs. -->
+
 # Install
 
 | Channel | How |
@@ -55,8 +58,10 @@ flatpak install --user lightmime-x86_64.flatpak
 
 ## Binary
 
-Each release has a tarball with the `lightmime` binary, the licences and the files from `contrib/`. The binary links
-against your system's libraries, so install these first:
+Each release has a tarball with the `lightmime` binary, the licences and the files from `contrib/`. It needs glibc 2.39
+or newer (Ubuntu 24.04, Debian 13, Fedora 40 and later; Arch and other rolling releases); on an older distribution, use
+the [Flatpak](#flatpak) or [build from source](#from-source). The binary links against your system's libraries, so
+install these first:
 
 | Distribution | Packages |
 |---|---|

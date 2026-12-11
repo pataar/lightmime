@@ -7,6 +7,6 @@ Exec=lightmime gui
 Icon=lightmime
 Terminal=false
 Categories=Utility;
-Keywords=hue;philips;ambilight;sync;lights;screen;
+Keywords=hue;philips;ambilight;sync;lights;screen;ambient;entertainment;
 StartupWMClass=io.github.pataar.lightmime
 StartupNotify=true

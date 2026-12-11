@@ -1,3 +1,6 @@
+<!-- title: Window and tray icon - lightmime -->
+<!-- description: The lightmime window and tray icon: pair with the bridge, choose an area, watch a live map of the lights and tune brightness, smoothing and saturation while syncing. -->
+
 # Window and tray
 
 `lightmime gui` opens the window and puts an icon in the tray. The app launcher entry and

@@ -1,4 +1,23 @@
+<!-- title: lightmime compared with Hue Sync, Lumux, Hyperion and HyperHDR - lightmime -->
+<!-- description: How lightmime compares with Philips Hue Sync, Lumux, Hyperion and HyperHDR for syncing Hue lights with a Linux screen, and its measured CPU and memory use. -->
+
 # Compared with other tools
+
+## Hue Sync
+
+[Hue Sync](https://www.philips-hue.com/en-us/explore-hue/blog/sync-with-pc) is Philips' own free
+desktop app for syncing Hue lights with a computer screen. It runs on Windows and macOS; there is no Linux version.
+lightmime fills that gap. Both stream to an entertainment area over the bridge's Entertainment API, so they need the
+same setup in the Hue app and drive the lights the same way.
+
+| | lightmime | Hue Sync |
+|---|---|---|
+| Platforms | Linux (Wayland and X11) | Windows, macOS |
+| Syncs to | The picture on one screen or window | Video, games and music |
+| Also runs as | A [systemd user service](background.md), a [CLI](cli.md) with D-Bus control, a [Home Assistant](home-assistant.md) device | A desktop app |
+| Source | Open source, MIT or Apache-2.0 | Closed source |
+
+lightmime has no counterpart to Hue Sync's music mode: it follows the picture only.
 
 ## Resource use
 
@@ -25,10 +44,11 @@ top -p $pid
 
 Lowering `fps` in [Tuning](tuning.md) lowers CPU use further.
 
-## Lumux and HyperHDR
+## Lumux, Hyperion and HyperHDR
 
-[Lumux](https://github.com/enginkirmaci/lumux) and [HyperHDR](https://github.com/awawa-dev/HyperHDR) are the other
-open-source ways to sync Hue lights with a Linux screen.
+[Lumux](https://github.com/enginkirmaci/lumux), [Hyperion](https://github.com/hyperion-project/hyperion.ng) and
+[HyperHDR](https://github.com/awawa-dev/HyperHDR) are the best-known other open-source ways to sync Hue lights with a
+Linux screen.
 
 | | lightmime | Lumux | HyperHDR |
 |---|---|---|---|
@@ -45,6 +65,11 @@ open-source ways to sync Hue lights with a Linux screen.
 
 **Lumux** is the closest in scope: a GTK desktop app for Hue entertainment areas on Wayland, on Flathub. It
 processes frames in Python; its README suggests lowering the capture resolution and frame rate if CPU use is high.
+
+**Hyperion** (hyperion.ng) is the ambient-lighting server HyperHDR was forked from: many kinds of lights, a web
+interface, and Hue entertainment areas over the bridge's API v2. It runs on Linux, Windows and macOS. Its screen
+capture through the screen-cast portal and PipeWire, which Wayland needs, was merged in November 2026 and is in its
+nightly builds, not yet in a stable release.
 
 **HyperHDR** is an ambient-lighting server for many kinds of lights and capture sources, with HDR tone mapping, an
 LED layout editor and a web interface. If you drive LED strips, capture a TV through an HDMI grabber or need HDR

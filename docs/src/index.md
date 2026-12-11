@@ -1,3 +1,6 @@
+<!-- title: lightmime documentation: Philips Hue screen sync for Linux -->
+<!-- description: Documentation for lightmime, an open-source app that syncs Philips Hue lights with your screen on Linux over the Hue Entertainment API, on Wayland and X11. -->
+
 # lightmime
 
 Sync Philips Hue lights with your screen on Linux.

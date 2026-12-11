@@ -1,3 +1,6 @@
+<!-- title: Run lightmime headless as a systemd user service - lightmime -->
+<!-- description: Run lightmime without a window: lightmime run as a systemd user service in your graphical session, started at login and controlled from Home Assistant or the CLI. -->
+
 # Running in the background
 
 `lightmime run` syncs without a window or tray. It waits for a command from [Home Assistant](home-assistant.md), or

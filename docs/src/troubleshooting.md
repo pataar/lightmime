@@ -1,3 +1,6 @@
+<!-- title: Troubleshooting Hue screen sync on Linux - lightmime -->
+<!-- description: Fix common lightmime problems: lights that do nothing, the screen picker, a missing portal or GStreamer PipeWire plugin, wrong colours, lag and a missing tray icon. -->
+
 # Troubleshooting
 
 Start with the log. Run lightmime from a terminal (`lightmime gui`, or

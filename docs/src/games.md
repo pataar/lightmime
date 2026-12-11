@@ -1,3 +1,6 @@
+<!-- title: Sync Hue lights only while a game or app runs on Linux - lightmime -->
+<!-- description: Start Philips Hue screen sync when a Steam game, a GameMode game or any other program starts on Linux, and stop it when the program exits. -->
+
 # Sync with games and apps
 
 Sync your Hue lights only while a Steam game, a video player or another program runs on Linux. lightmime does not watch

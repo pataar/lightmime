@@ -1,3 +1,6 @@
+<!-- title: Tuning brightness, smoothing and saturation - lightmime -->
+<!-- description: Adjust how lightmime colours your Philips Hue lights: brightness, smoothing and saturation, with tips for films, games and dark rooms. -->
+
 # Tuning
 
 Three settings change the look while syncing. Set them with the sliders in the [window](gui.md), from

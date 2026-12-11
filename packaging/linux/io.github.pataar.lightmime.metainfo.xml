@@ -30,6 +30,8 @@
   <url type="help">https://lightmime.pataar.nl/docs/</url>
   <url type="bugtracker">https://github.com/pataar/lightmime/issues</url>
   <url type="vcs-browser">https://github.com/pataar/lightmime</url>
+  <url type="faq">https://lightmime.pataar.nl/#faq</url>
+  <url type="contribute">https://github.com/pataar/lightmime/blob/main/CONTRIBUTING.md</url>
   <screenshots>
     <screenshot type="default">
       <caption>Syncing to an entertainment area</caption>
@@ -60,8 +62,11 @@
     <keyword>ambilight</keyword>
     <keyword>lights</keyword>
     <keyword>sync</keyword>
+    <keyword>hue sync</keyword>
+    <keyword>screen sync</keyword>
     <keyword>entertainment</keyword>
     <keyword>ambient</keyword>
     <keyword>wayland</keyword>
+    <keyword>hyprland</keyword>
   </keywords>
 </component>

@@ -1,3 +1,6 @@
+<!-- title: How it works: from PipeWire screen capture to the Hue Entertainment API - lightmime -->
+<!-- description: How lightmime captures the screen through the ScreenCast portal and PipeWire, maps it to each light's position and streams the colours to the Hue bridge over DTLS. -->
+
 # How it works
 
 lightmime is a pipeline of three stages, run every frame.

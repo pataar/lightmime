@@ -3,6 +3,7 @@
 # send the book's old URLs (/<page>.html, before it moved to /docs/) on to their new place.
 set -euo pipefail
 
+command -v cwebp >/dev/null || { echo "build.sh needs cwebp (package webp or libwebp)" >&2; exit 1; }
 cd "$(dirname "$0")"
 site_url=https://lightmime.pataar.nl
 
@@ -24,8 +25,35 @@ sed -i -e "s/@VERSION@/$version/g" -e "s/@RELEASE_DATE@/$release_date/g" \
 cp book/docs/404.html book/
 # mdbook fingerprints its copy of the favicon; the landing page needs a stable URL.
 cp theme/favicon.svg book/
+# The window screenshot is the landing page's largest paint; lossless WebP is a quarter of the PNG's size. The PNGs
+# stay for the README, the docs and software centres.
+for shot in book/docs/images/window-*.png; do
+    cwebp -quiet -lossless -z 9 "$shot" -o "${shot%.png}.webp"
+done
 
 pages=$(cd book/docs && ls -- *.html | grep -vx -e 404.html -e index.html -e print.html -e toc.html)
+
+# mdbook gives every page the book's description and a "<chapter> - lightmime" title. Search results and link previews
+# show these, so each page states its own on its first lines, as `<!-- title: … -->` and `<!-- description: … -->`,
+# and gets a canonical URL.
+for source in src/*.md; do
+    name=$(basename "$source" .md)
+    [ "$name" != SUMMARY ] || continue
+    title=$(sed -n '1,5s/^<!-- title: \(.*\) -->$/\1/p' "$source")
+    description=$(sed -n '1,5s/^<!-- description: \(.*\) -->$/\1/p' "$source")
+    if [ -z "$title" ] || [ -z "$description" ] || [[ "$title$description" == *[\"\<\>\&\|\\]* ]]; then
+        echo "$source: needs <!-- title: ... --> and <!-- description: ... --> on its first lines, without \" < > & | \\" >&2
+        exit 1
+    fi
+    url=$site_url/docs/$name.html
+    [ "$name" != index ] || url=$site_url/docs/
+    sed -i -e "s|<title>.*</title>|<title>$title</title>|" \
+        -e "s|<meta property=\"og:title\" content=\"[^\"]*\">|<meta property=\"og:title\" content=\"$title\">|" \
+        -e "s|<meta property=\"og:description\" content=\"[^\"]*\">|<meta property=\"og:description\" content=\"$description\">|" \
+        -e "s|<meta name=\"description\" content=\"[^\"]*\">|<meta name=\"description\" content=\"$description\">|" \
+        -e "s|<meta property=\"og:type\" content=\"website\">|<link rel=\"canonical\" href=\"$url\">\n        <meta property=\"og:url\" content=\"$url\">\n        &|" \
+        "book/docs/$name.html"
+done
 
 for page in $pages; do
     cat >"book/$page" <<EOF
