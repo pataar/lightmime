@@ -95,6 +95,11 @@ jobs:
       # To start docs.yml, which adds the new bundles to the Flatpak repository on the site.
       actions: write
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: CHANGELOG.md
+          sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: dist-*
@@ -103,13 +108,33 @@ jobs:
       - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: dist/*
+      # The release page shows the version's changelog entry and how to install it; GitHub's generated notes would
+      # list the release PR and dependency bumps. A version without an entry falls back to those.
+      - env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          awk -v heading="## [${TAG#v}]" \
+            'index($0, "## [") == 1 { if (found) exit; found = index($0, heading) == 1; next } found' CHANGELOG.md |
+            sed '/./,$!d' >notes.md
+          if [ -s notes.md ]; then
+            cat >>notes.md <<'EOF'
+          ## Install
+
+          ```sh
+          flatpak install --user https://lightmime.pataar.nl/flatpak/lightmime.flatpakref
+          ```
+
+          A Flatpak installed from lightmime's repository updates with `flatpak update`. The tarballs below hold the binary for a native install; see [Install](https://lightmime.pataar.nl/docs/install.html) for the packages it needs, and the [Quickstart](https://lightmime.pataar.nl/docs/quickstart.html) to pair and start syncing.
+          EOF
+          fi
       - env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
+          if [ -s notes.md ]; then notes=(--notes-file "$PWD/notes.md"); else notes=(--generate-notes); fi
           cd dist
           for file in *; do sha256sum "$file" >"$file.sha256"; done
-          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes ./*
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag "${notes[@]}" ./*
       - env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run docs.yml --repo "$GITHUB_REPOSITORY" --ref main
