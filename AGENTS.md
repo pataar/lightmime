@@ -180,7 +180,7 @@ cargo doc --no-deps --all-features                # rustdoc lints (docs.rs build
 cargo fmt                                # rustfmt; run before committing
 cargo test -p lightmime-gui screenshots -- --ignored              # docs screenshots (GPU)
 mdbook serve docs                        # preview the docs
-docs/build.sh                            # whole site (landing + docs) into docs/book
+docs/build.sh                            # whole site (landing + docs) into docs/book; needs cwebp
 FLATPAK_BUILDER="flatpak run org.flatpak.Builder" \
   packaging/linux/flatpak.sh target/release/lightmime x86_64 target/lightmime.flatpak
 ```
@@ -240,3 +240,7 @@ packaging-only fix needs a `pkgrel` bump pushed by hand with `publish.sh`.
 - Comments explain why, not what. Keep doc comments on public items.
 - Keep docs/src, docs/site, README.md and this file in sync when commands, config keys,
   entities, the D-Bus interface, the window or the crate layout change.
+- Every page in docs/src starts with `<!-- title: … -->` and `<!-- description: … -->` lines;
+  `docs/build.sh` turns them into the page's `<title>`, meta description and Open Graph tags and adds
+  its canonical URL, and fails without them. The landing page's FAQ, comparison table and JSON-LD
+  make factual claims (about Hue Sync too): keep them accurate and sourced, as in docs/src/comparison.md.

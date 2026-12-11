@@ -1,3 +1,6 @@
+<!-- title: Home Assistant integration over MQTT - lightmime -->
+<!-- description: Control lightmime from Home Assistant: MQTT discovery adds a device with a sync switch, a status sensor and sliders for brightness, smoothing and saturation. -->
+
 # Home Assistant
 
 lightmime can show up in [Home Assistant](https://www.home-assistant.io) as a device, through

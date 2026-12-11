@@ -1,3 +1,6 @@
+<!-- title: Configuration file reference - lightmime -->
+<!-- description: Every setting in lightmime's config.toml: the bridge, capture, sync and MQTT sections, their defaults, and where the file lives for native and Flatpak installs. -->
+
 # Configuration
 
 lightmime keeps its settings in one TOML file. The window and the CLI write it for you; editing it by hand is only

@@ -1,3 +1,6 @@
+<!-- title: Quickstart: sync Philips Hue lights with your Linux screen - lightmime -->
+<!-- description: Install lightmime, pair it with the Hue bridge, choose an entertainment area and start syncing your lights with the screen, in the window or from the command line. -->
+
 # Quickstart
 
 1. **Install lightmime.** The Flatpak is the easiest way:

@@ -1,3 +1,6 @@
+<!-- title: Pair with the Hue bridge and set up an entertainment area - lightmime -->
+<!-- description: Pair lightmime with a Philips Hue bridge through its link button, reuse a Lumux pairing, and place the lights of an entertainment area so they match the screen. -->
+
 # Bridge and areas
 
 ## Pairing

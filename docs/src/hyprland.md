@@ -1,3 +1,6 @@
+<!-- title: Philips Hue screen sync on Hyprland and Omarchy - lightmime -->
+<!-- description: Use lightmime on Hyprland and Omarchy: toggle Hue light sync with a keybinding, show its state in a Waybar module, float the window and start it at login. -->
+
 # Hyprland and Omarchy
 
 lightmime works on Hyprland as it does on any Wayland desktop: capture goes through `xdg-desktop-portal-hyprland`, the

@@ -13,11 +13,18 @@
   <a href="https://github.com/pataar/lightmime/releases/latest"><img src="https://img.shields.io/github/v/release/pataar/lightmime" alt="Release"></a>
 </p>
 
-Sync Philips Hue lights with your screen on Linux.
+**Philips Hue screen sync for Linux.** lightmime is a lightweight, native Linux app that syncs your Philips Hue lights
+with your screen in real time: a free, open-source alternative to Hue Sync, which Philips only makes for Windows and
+macOS.
 
-lightmime watches what is on your screen and colours the lights of a Hue entertainment area to match it, the way Hue
-Sync does on other systems. It streams over the bridge's Entertainment API, so the lights follow the picture with low
-latency.
+It watches what is on your screen and colours the lights of a Hue entertainment area to match it: the left of the
+picture on the lights to the left of the screen, the top on the lights above it. It streams over the bridge's
+Entertainment API, as Hue Sync does, so the lights follow the picture with low latency. Made for Wayland (GNOME, KDE
+Plasma, Hyprland, Sway), works on X11. No Hue Sync Box, no Hue account.
+
+**[Website](https://lightmime.pataar.nl/)** · **[Documentation](https://lightmime.pataar.nl/docs/)** ·
+**[Install](#install)** · **[FAQ](https://lightmime.pataar.nl/#faq)** ·
+**[Troubleshooting](https://lightmime.pataar.nl/docs/troubleshooting.html)**
 
 <img src="docs/src/images/window-light.png#gh-light-mode-only" width="360" alt="The lightmime window while syncing">
 <img src="docs/src/images/window-dark.png#gh-dark-mode-only" width="360" alt="The lightmime window while syncing">
@@ -37,6 +44,23 @@ latency.
   at 30 fps it uses about 1 % of one CPU core and 69 MB of memory, most of it shared with the compositor
   ([measurement](https://lightmime.pataar.nl/docs/comparison.html#resource-use)).
 
+## Works on
+
+Any Linux desktop with PipeWire and an `xdg-desktop-portal` backend that offers screen casting. lightmime uses nothing
+desktop-specific; these are the backends for the common desktops:
+
+| Desktop | Portal backend |
+|---|---|
+| GNOME | `xdg-desktop-portal-gnome` |
+| KDE Plasma | `xdg-desktop-portal-kde` |
+| Hyprland, Omarchy | `xdg-desktop-portal-hyprland`; see [Hyprland and Omarchy](https://lightmime.pataar.nl/docs/hyprland.html) |
+| Sway, river and other wlroots compositors | `xdg-desktop-portal-wlr` |
+| X11 sessions | the desktop's portal, when it offers screen casting |
+
+On the Hue side you need a bridge (the square, second-generation one) with an
+[entertainment area](https://lightmime.pataar.nl/docs/bridge.html#entertainment-areas) set up in the Hue app. Releases
+are built for x86_64 and aarch64.
+
 ## Install
 
 ```sh
@@ -48,9 +72,8 @@ the [Quickstart](https://lightmime.pataar.nl/docs/quickstart.html): pair, choose
 
 This adds lightmime's Flatpak repository, so `flatpak update` brings new releases; the runtime comes from Flathub.
 
-You need a Hue bridge with an entertainment area set up in the Hue app, and a desktop with PipeWire and an
-`xdg-desktop-portal` backend that offers screen casting. You don't need a Hue Sync Box or a Hue account: lightmime pairs
-with the bridge on your network.
+You don't need a Hue Sync Box or a Hue account: lightmime pairs with the bridge on your network. The release tarballs
+need glibc 2.39 or newer; the Flatpak runs anywhere Flatpak does.
 
 ## From the command line
 
@@ -99,7 +122,13 @@ colour mapping, pairing, area listing and streaming behind a small `Engine` hand
 use nothing else, so a GTK, Qt or web frontend can do the same.
 [`examples/minimal.rs`](crates/lightmime-core/examples/minimal.rs) pairs, picks an area and syncs in about 70 lines.
 
-## Compared with Lumux and HyperHDR
+## Compared with Hue Sync and other tools
+
+Philips' [Hue Sync](https://www.philips-hue.com/en-us/explore-hue/blog/sync-with-pc) desktop app runs on Windows and
+macOS. lightmime streams to the same entertainment areas over the same Entertainment API, on Linux. It follows the
+picture only; Hue Sync's music mode has no counterpart.
+
+Among the open-source tools for Hue on Linux:
 
 | | lightmime | [Lumux](https://github.com/enginkirmaci/lumux) | [HyperHDR](https://github.com/awawa-dev/HyperHDR) |
 |---|---|---|---|
@@ -112,8 +141,10 @@ use nothing else, so a GTK, Qt or web frontend can do the same.
 | Home Assistant | MQTT discovery | No | MQTT |
 | Platforms | Linux | Linux | Linux, Windows, macOS |
 
-Pick HyperHDR if you drive LED strips, use an HDMI grabber or want HDR tone mapping; it does much more. lightmime does
-one thing, Hue sync from a Linux desktop, with as little setup and overhead as possible. More in
+[Hyperion](https://github.com/hyperion-project/hyperion.ng), which HyperHDR was forked from, also drives Hue
+entertainment areas; its Wayland capture is in nightly builds for now. Pick HyperHDR if you drive LED strips, use an
+HDMI grabber or want HDR tone mapping (Hyperion covers the first two as well); they do much more. lightmime does one
+thing, Hue sync from a Linux desktop, with as little setup and overhead as possible. More in
 [Compared with other tools](https://lightmime.pataar.nl/docs/comparison.html).
 
 ## Contributing

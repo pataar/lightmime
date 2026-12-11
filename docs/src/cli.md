@@ -1,3 +1,6 @@
+<!-- title: Command-line reference - lightmime -->
+<!-- description: All lightmime commands: gui, run, pair, areas, use-area, test and import-lumux, plus start, stop, toggle, show and status to control a running lightmime. -->
+
 # CLI reference
 
 ```text
