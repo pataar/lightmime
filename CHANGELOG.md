@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1](https://github.com/pataar/lightmime/compare/v1.0.0...v1.0.1) - 2026-12-11
+
+### Other
+
+- make the site, docs and README easier to find for Hue Sync searches on Linux ([#65](https://github.com/pataar/lightmime/pull/65))
+- release v1.0.0 ([#63](https://github.com/pataar/lightmime/pull/63))
+
 ## [1.0.0](https://github.com/pataar/lightmime/compare/v0.7.1...v1.0.0) - 2026-12-11
 
 ### Other
