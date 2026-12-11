@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>lightmime: Philips Hue screen sync for Linux</title>
-<meta name="description" content="lightmime syncs Philips Hue lights with your screen on Linux: an open-source alternative to Hue Sync. Ambilight-style lighting over the Hue Entertainment API, made for Wayland: KDE Plasma, GNOME and wlroots. No Sync Box, no account.">
+<title>lightmime: Philips Hue screen sync for Linux, a Hue Sync alternative</title>
+<meta name="description" content="lightmime syncs Philips Hue lights with your screen on Linux: a free, open-source alternative to Hue Sync. Ambilight-style lighting over the Hue Entertainment API, made for Wayland: GNOME, KDE Plasma, Hyprland and Sway. No Sync Box, no account.">
 <link rel="canonical" href="https://lightmime.pataar.nl/">
 <meta name="theme-color" content="#0c0d18">
 <meta name="color-scheme" content="light dark">
@@ -18,28 +18,46 @@ try { const theme = localStorage.getItem("theme"); if (theme) document.documentE
 <meta property="og:site_name" content="lightmime">
 <meta property="og:url" content="https://lightmime.pataar.nl/">
 <meta property="og:title" content="lightmime: Philips Hue screen sync for Linux">
-<meta property="og:description" content="Sync Philips Hue lights with your screen on Linux. Made for Wayland, light on resources, free and open source.">
+<meta property="og:description" content="A lightweight, native Linux app that syncs your Philips Hue lights with your screen in real time. Made for Wayland, free and open source.">
 <meta property="og:image" content="https://lightmime.pataar.nl/docs/social-preview.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="The lightmime logo: a screen whose colours spill onto the wall behind it">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="lightmime: Philips Hue screen sync for Linux">
+<meta name="twitter:description" content="A lightweight, native Linux app that syncs your Philips Hue lights with your screen in real time. Made for Wayland, free and open source.">
+<meta name="twitter:image" content="https://lightmime.pataar.nl/docs/social-preview.png">
+<meta name="twitter:image:alt" content="The lightmime logo: a screen whose colours spill onto the wall behind it">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "lightmime",
-  "description": "Sync Philips Hue lights with your screen on Linux.",
+  "description": "A lightweight, native Linux app that syncs Philips Hue lights with the screen in real time, over the Hue Entertainment API. Screen capture goes through the XDG ScreenCast portal and PipeWire, so it works on Wayland desktops such as GNOME, KDE Plasma, Hyprland and Sway, and on X11.",
   "url": "https://lightmime.pataar.nl/",
   "image": "https://lightmime.pataar.nl/docs/social-preview.png",
-  "screenshot": "https://lightmime.pataar.nl/docs/images/window-dark.png",
+  "screenshot": ["https://lightmime.pataar.nl/docs/images/window-light.png", "https://lightmime.pataar.nl/docs/images/window-dark.png"],
   "applicationCategory": "MultimediaApplication",
+  "applicationSubCategory": "Ambient lighting",
   "operatingSystem": "Linux",
-  "license": "https://github.com/pataar/lightmime/blob/main/LICENSE-MIT",
-  "codeRepository": "https://github.com/pataar/lightmime",
+  "processorRequirements": "x86_64 or aarch64",
+  "softwareRequirements": "PipeWire and xdg-desktop-portal with a ScreenCast backend; a Philips Hue bridge with an entertainment area",
+  "featureList": [
+    "Syncs the lights of a Philips Hue entertainment area with the screen",
+    "Streams over the Hue Entertainment API (DTLS)",
+    "Wayland screen capture through the XDG ScreenCast portal and PipeWire",
+    "Leaves black bars out of the picture",
+    "Window and tray icon, command line and headless daemon",
+    "Optional Home Assistant integration over MQTT discovery"
+  ],
+  "isAccessibleForFree": true,
+  "license": ["https://github.com/pataar/lightmime/blob/main/LICENSE-MIT", "https://github.com/pataar/lightmime/blob/main/LICENSE-APACHE"],
   "downloadUrl": "https://github.com/pataar/lightmime/releases/latest",
+  "installUrl": "https://lightmime.pataar.nl/docs/install.html",
+  "releaseNotes": "https://github.com/pataar/lightmime/blob/main/CHANGELOG.md",
   "softwareHelp": "https://lightmime.pataar.nl/docs/",
+  "sameAs": ["https://github.com/pataar/lightmime", "https://crates.io/crates/lightmime"],
   "softwareVersion": "@VERSION@",
   "datePublished": "@RELEASE_DATE@",
   "author": { "@type": "Person", "name": "pataar", "url": "https://github.com/pataar" },
@@ -118,13 +136,13 @@ header.top nav a:hover { color: var(--accent); }
 .hero .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: start; }
 .hero .copy { padding-top: 32px; }
 .kicker { margin: 0 0 12px; color: var(--accent); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-.hero h1 { font-size: clamp(2.3rem, 6vw, 3.8rem); margin: 0 0 1rem; }
+.hero .headline { font-size: clamp(2.3rem, 6vw, 3.8rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 1rem; }
 .trust { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 0; margin: 28px 0 0; font-weight: 500; }
 .trust li { display: flex; align-items: center; gap: 8px; }
 .trust svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .release { margin: 20px 0 0; color: var(--muted); font-size: 0.95rem; }
 .release a { color: var(--muted); }
-.hero h1 span {
+.hero .headline span {
     background: var(--spectrum);
     -webkit-background-clip: text;
     background-clip: text;
@@ -141,7 +159,8 @@ header.top nav a:hover { color: var(--accent); }
     color: var(--fg);
     background: var(--surface);
 }
-.button.primary { background: #7c5cff; border-color: #7c5cff; color: #fff; }
+/* A shade darker than the brand violet: white on #7c5cff misses WCAG AA's 4.5:1. */
+.button.primary { background: #6c4cf0; border-color: #6c4cf0; color: #fff; }
 .button:hover { filter: brightness(1.08); }
 /* 440 px is the window's own width: the 2× render then maps to whole device pixels and stays sharp. */
 .shot { position: relative; justify-self: center; max-width: 440px; }
@@ -267,7 +286,8 @@ section.alt { background: var(--surface-raised); }
 .tablist button:focus-visible { outline: 3px solid #7c5cff; outline-offset: -3px; border-radius: 6px; }
 .tabpanel { padding-top: 8px; }
 .tabpanel > p { color: var(--muted); }
-#install h3 { margin: 40px 0 0; font-size: 1.1rem; }
+#install h3, h3.sub { margin: 40px 0 0; font-size: 1.1rem; }
+h3.sub + p { color: var(--muted); max-width: 46rem; }
 
 pre {
     background: var(--code-bg);
@@ -303,6 +323,33 @@ pre .prompt { color: #8c8daa; user-select: none; }
 .steps li::marker { color: var(--accent); font-weight: 700; }
 .requirements { padding-left: 1.2rem; color: var(--muted); }
 .requirements li { margin: 0.3rem 0; }
+
+.desktops {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 16px;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+}
+.desktops li { padding: 18px 20px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.desktops b { display: block; font-size: 1.05rem; }
+.desktops code, .desktops span { font-size: 0.85rem; color: var(--muted); }
+.desktops a { font-size: 0.9rem; }
+.versus { margin: 40px 0 0; overflow-x: auto; }
+.versus table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.versus caption { text-align: left; font-weight: 700; margin-bottom: 8px; }
+.versus th, .versus td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+.versus thead th { color: var(--muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.versus tbody th { font-weight: 600; width: 30%; }
+@media (max-width: 560px) {
+    .versus table { font-size: 0.85rem; }
+    .versus th, .versus td { padding: 8px 6px; }
+}
+
+.faq { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px 48px; margin-top: 40px; }
+.faq h3 { margin: 0 0 0.4rem; font-size: 1.1rem; }
+.faq p { margin: 0; color: var(--muted); }
 
 footer { border-top: 1px solid var(--border); padding: 32px 0; color: var(--muted); font-size: 0.95rem; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
@@ -411,6 +458,7 @@ footer a { color: var(--muted); }
         <nav aria-label="Main">
             <a class="optional" href="#features">Features</a>
             <a class="optional" href="#install">Install</a>
+            <a class="optional" href="#faq">FAQ</a>
             <a href="/docs/">Docs</a>
             <a href="https://github.com/pataar/lightmime">GitHub</a>
             <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
@@ -425,8 +473,8 @@ footer a { color: var(--muted); }
     <section class="hero">
         <div class="wrap">
             <div class="copy">
-                <p class="kicker">Philips Hue screen sync for Linux</p>
-                <h1>Your Hue lights, <span>following your screen</span>.</h1>
+                <h1 class="kicker">Philips Hue screen sync for Linux</h1>
+                <p class="headline">Your Hue lights, <span>following your screen</span>.</p>
                 <p class="lead">
                     lightmime colours the lights around your monitor or TV to match what is on it: the left of the
                     picture on the lights to its left, the top on the lights above. It streams over the Hue
@@ -450,7 +498,9 @@ footer a { color: var(--muted); }
             </div>
             <div class="shot">
                 <picture>
+                    <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="/docs/images/window-dark.webp">
                     <source media="(prefers-color-scheme: dark)" srcset="/docs/images/window-dark.png">
+                    <source type="image/webp" srcset="/docs/images/window-light.webp">
                     <img src="/docs/images/window-light.png" width="440" height="1136" fetchpriority="high"
                         alt="The lightmime window while syncing to a Hue entertainment area with six lights">
                 </picture>
@@ -517,7 +567,44 @@ footer a { color: var(--muted); }
         </div>
     </section>
 
-    <section id="install" class="alt">
+    <section id="linux" class="alt">
+        <div class="wrap">
+            <h2>A Hue Sync alternative for Linux</h2>
+            <p class="lead">
+                Philips makes its Hue Sync app for Windows and macOS only. lightmime does the same job on Linux: it
+                streams to the same entertainment areas over the same Hue Entertainment API, so the lights react as
+                quickly. It is an independent project, not made or endorsed by Philips or Signify.
+            </p>
+            <h3 class="sub">Works on your desktop</h3>
+            <p>Screen capture goes through the desktop's screen-cast portal and PipeWire, the standard way to share a
+                screen on Wayland. Any desktop whose portal backend offers screen casting works; these are the common ones.</p>
+            <ul class="desktops">
+                <li><b>GNOME</b><code>xdg-desktop-portal-gnome</code></li>
+                <li><b>KDE Plasma</b><code>xdg-desktop-portal-kde</code></li>
+                <li><b>Hyprland, Omarchy</b><code>xdg-desktop-portal-hyprland</code><br><a href="/docs/hyprland.html">Keybinding and Waybar guide</a></li>
+                <li><b>Sway, river, wlroots</b><code>xdg-desktop-portal-wlr</code></li>
+                <li><b>X11</b><span>When its portal offers screen casting</span></li>
+            </ul>
+            <div class="versus">
+                <table>
+                    <caption>lightmime and the Hue Sync desktop app</caption>
+                    <thead>
+                        <tr><td></td><th scope="col">lightmime</th><th scope="col">Hue Sync</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Runs on</th><td>Linux: Wayland and X11, x86_64 and aarch64</td><td>Windows and macOS</td></tr>
+                        <tr><th scope="row">Talks to the lights through</th><td colspan="2">The Hue bridge's Entertainment API, to an entertainment area set up in the Hue app</td></tr>
+                        <tr><th scope="row">Syncs to</th><td>The picture on one screen or window</td><td>Video, games and music</td></tr>
+                        <tr><th scope="row">Also runs as</th><td>A systemd user service, a CLI with D-Bus control, a Home Assistant device over MQTT</td><td>A desktop app</td></tr>
+                        <tr><th scope="row">Source</th><td>Open source, MIT or Apache-2.0</td><td>Free, closed source</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="more"><a href="/docs/comparison.html">How lightmime compares with Hue Sync, Lumux, Hyperion and HyperHDR</a></p>
+        </div>
+    </section>
+
+    <section id="install">
         <div class="wrap">
             <h2>Install</h2>
             <p class="lead">One command with Flatpak, for x86_64 and aarch64. Then pair with the bridge, choose an area and press Start.</p>
@@ -534,7 +621,7 @@ footer a { color: var(--muted); }
                     <p>Or <a href="/flatpak/lightmime.flatpakref">download lightmime.flatpakref</a> and open it with GNOME Software or Discover. <a href="/docs/install.html#flatpak">Install</a> shows how to add the repository by hand.</p>
                 </div>
                 <div class="tabpanel" role="tabpanel" id="panel-binary" aria-labelledby="tab-binary">
-                    <p>A tarball from the <a href="https://github.com/pataar/lightmime/releases/latest">latest release</a>. It uses your system's GStreamer and OpenSSL; <a href="/docs/install.html#binary">Install</a> lists the packages per distribution and how to add the launcher entry.</p>
+                    <p>A tarball from the <a href="https://github.com/pataar/lightmime/releases/latest">latest release</a>. It needs glibc 2.39 or newer and uses your system's GStreamer and OpenSSL; <a href="/docs/install.html#binary">Install</a> lists the packages per distribution and how to add the launcher entry.</p>
 <pre><code><span class="prompt">$ </span>curl -LO https://github.com/pataar/lightmime/releases/latest/download/lightmime-x86_64-unknown-linux-gnu.tar.xz
 <span class="prompt">$ </span>tar -xJf lightmime-x86_64-unknown-linux-gnu.tar.xz
 <span class="prompt">$ </span>install -Dm755 lightmime-x86_64-unknown-linux-gnu/lightmime ~/.local/bin/lightmime</code></pre>
@@ -567,7 +654,7 @@ footer a { color: var(--muted); }
         </div>
     </section>
 
-    <section id="footprint">
+    <section id="footprint" class="alt">
         <div class="wrap">
             <h2>A tiny footprint</h2>
             <p class="lead">
@@ -592,7 +679,7 @@ footer a { color: var(--muted); }
         </div>
     </section>
 
-    <section id="how-it-works" class="alt">
+    <section id="how-it-works">
         <div class="wrap">
             <h2>How it works</h2>
             <p class="lead">Three stages, run for every frame, from the picture on your screen to the lights around it.</p>
@@ -622,13 +709,80 @@ footer a { color: var(--muted); }
             <p class="more"><a href="/docs/how-it-works.html">Read the details in How it works</a></p>
         </div>
     </section>
+    <section id="faq" class="alt">
+        <div class="wrap">
+            <h2>Frequently asked questions</h2>
+            <div class="faq">
+                <article>
+                    <h3>Is there a Philips Hue Sync app for Linux?</h3>
+                    <p>Not from Philips: the Hue Sync desktop app is for Windows and macOS. lightmime is an independent,
+                        open-source app that syncs Hue lights with the screen on Linux, over the same Hue Entertainment API.</p>
+                </article>
+                <article>
+                    <h3>Does it work on Wayland, GNOME, KDE Plasma, Hyprland or Sway?</h3>
+                    <p>Yes. It captures the screen through the XDG ScreenCast portal and PipeWire, so it needs the portal
+                        backend for your desktop: <code>xdg-desktop-portal-gnome</code>, <code>-kde</code>,
+                        <code>-hyprland</code> or <code>-wlr</code>. X11 sessions work too when their portal offers screen
+                        casting. See <a href="/docs/hyprland.html">Hyprland and Omarchy</a> for keybindings and Waybar.</p>
+                </article>
+                <article>
+                    <h3>What do I need from Philips Hue?</h3>
+                    <p>A Hue bridge (the square, second-generation one) and colour-capable Hue lights in an
+                        <a href="/docs/bridge.html#entertainment-areas">entertainment area</a>, set up in the Hue app.
+                        No Hue Sync Box and no Hue account.</p>
+                </article>
+                <article>
+                    <h3>Does it send anything to the internet?</h3>
+                    <p>No. It pairs with the bridge's link button and talks to it on your local network. Only the
+                        <b>Find</b> button asks Signify's discovery service for your bridge's address; typing the IP
+                        address skips it. With Home Assistant turned on, it also talks to your MQTT broker.</p>
+                </article>
+                <article>
+                    <h3>Can it sync only while I play a game or watch a film?</h3>
+                    <p>Yes. <code>lightmime start</code> and <code>lightmime stop</code> wrap a Steam game, a GameMode
+                        game or any other program; see <a href="/docs/games.html">Sync with games and apps</a>. Home
+                        Assistant automations can start and stop it too.</p>
+                </article>
+                <article>
+                    <h3>How much CPU and memory does it use?</h3>
+                    <p>Syncing a 3440 × 1440 screen at 30 fps took about 1.2 % of one CPU core and 69 MB of resident
+                        memory in <a href="/docs/comparison.html#resource-use">this measurement</a>, which also shows how to check it on
+                        your own machine.</p>
+                </article>
+                <article>
+                    <h3>Can I run it next to Hue Sync or a Sync Box?</h3>
+                    <p>Not on the same entertainment area at the same time: the bridge lets one app stream to an area.
+                        Stop the other one first; <a href="/docs/troubleshooting.html">Troubleshooting</a> has the
+                        error you see otherwise.</p>
+                </article>
+                <article>
+                    <h3>Does it capture more than one monitor?</h3>
+                    <p>It follows one screen, or one window with <code>source = "window"</code> in the <code>[capture]</code> section of the
+                        <a href="/docs/configuration.html">config file</a>. You pick it in your desktop's screen picker.</p>
+                </article>
+                <article>
+                    <h3>How does it compare with Lumux, Hyperion and HyperHDR?</h3>
+                    <p>Lumux is the closest: a GTK app for Hue on Linux. Hyperion and HyperHDR drive many kinds of
+                        lights, LED strips and HDMI grabbers. <a href="/docs/comparison.html">Compared with other tools</a>
+                        sets them side by side.</p>
+                </article>
+                <article>
+                    <h3>Is lightmime affiliated with Philips or Signify?</h3>
+                    <p>No. lightmime is free software by an independent developer, dual-licensed under MIT or
+                        Apache-2.0. Philips Hue and Hue Sync are trademarks of their owners.</p>
+                </article>
+            </div>
+        </div>
+    </section>
 </main>
 
 <footer>
     <div class="wrap">
-        <p>lightmime is free software by <a href="https://github.com/pataar">pataar</a>. Not affiliated with Signify or Philips Hue.</p>
+        <p>lightmime is free software by <a href="https://github.com/pataar">pataar</a>. Not affiliated with or endorsed by Signify or Philips Hue.</p>
         <nav aria-label="Footer">
             <a href="/docs/">Documentation</a>
+            <a href="/docs/install.html">Install</a>
+            <a href="/docs/hyprland.html">Hyprland</a>
             <a href="/docs/troubleshooting.html">Troubleshooting</a>
             <a href="/docs/comparison.html">Compared with other tools</a>
             <a href="https://github.com/pataar/lightmime/releases">Releases</a>
@@ -681,6 +835,8 @@ selectTab(tabs[0]);
 for (const pre of document.querySelectorAll("pre")) {
     const wrapper = document.createElement("div");
     wrapper.className = "code";
+    // Scrolls sideways on narrow screens, so keyboards need to reach it.
+    pre.tabIndex = 0;
     pre.replaceWith(wrapper);
     wrapper.append(pre);
     const button = document.createElement("button");
