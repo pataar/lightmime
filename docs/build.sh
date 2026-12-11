@@ -11,7 +11,7 @@ mdbook build
 cp -r site/. book/
 # The landing page shows the current release, so a visitor sees it is maintained. The changelog dates it; a version
 # without an entry yet (a bump not released) shows no date.
-version=$(sed -n 's/^version = "\(.*\)"$/\1/p' ../Cargo.toml | head -n1)
+version=$(sed -n 's/^version = "\(.*\)"$/\1/p' ../crates/lightmime/Cargo.toml | head -n1)
 release_date=$(sed -n "s/^## \[$version\].* - \([0-9-]*\)$/\1/p" ../CHANGELOG.md | head -n1)
 if [ -n "$release_date" ]; then
     release_date_text=$(date -u -d "$release_date" '+%-d %B %Y')

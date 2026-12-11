@@ -5,21 +5,21 @@ git_release_enable = false
 git_tag_name = "v{{ version }}"
 pr_labels = ["release"]
 
-# One version for all three crates, one changelog and one tag: the binary's.
+# One changelog and one tag: the binary's. Each crate has its own version: the binary's follows what users rely on
+# (bumped from the Conventional Commit titles, so `!` marks a break in the D-Bus interface, the MQTT entities,
+# `status --waybar` or the config file). The libraries stay 0.x, so a break in their Rust API (found by
+# cargo-semver-checks) bumps their minor version instead of making the app a new major.
 [[package]]
 name = "lightmime"
 changelog_path = "CHANGELOG.md"
 changelog_include = ["lightmime-core", "lightmime-gui"]
-version_group = "lightmime"
 
 [[package]]
 name = "lightmime-core"
 changelog_update = false
 git_tag_enable = false
-version_group = "lightmime"
 
 [[package]]
 name = "lightmime-gui"
 changelog_update = false
 git_tag_enable = false
-version_group = "lightmime"

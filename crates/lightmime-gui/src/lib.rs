@@ -40,6 +40,8 @@ pub struct Options {
     pub runtime: tokio::runtime::Handle,
     /// How this machine introduces itself to the bridge when pairing.
     pub device_name: String,
+    /// The app's version, shown in the window. The binary's, not this crate's: they are versioned apart.
+    pub version: String,
     /// Start in the tray without opening the window. Ignored when there is no
     /// tray to reopen it from.
     pub hidden: bool,
@@ -57,6 +59,7 @@ pub(crate) struct Shared {
     pub store: Arc<dyn Store>,
     pub runtime: tokio::runtime::Handle,
     pub device_name: String,
+    pub version: String,
     /// The current bridge, kept here so a reopened window starts from it.
     pub bridge: Arc<Mutex<BridgeConfig>>,
 }
@@ -78,6 +81,7 @@ pub fn run(options: Options) {
         store,
         runtime,
         device_name,
+        version,
         hidden,
         mut show_requests,
         quit_signal,
@@ -87,6 +91,7 @@ pub fn run(options: Options) {
         store,
         runtime: runtime.clone(),
         device_name,
+        version,
         bridge: Arc::new(Mutex::new(bridge)),
     };
 
