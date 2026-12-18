@@ -951,7 +951,11 @@ fn render_about(theme: Theme, version: &str) -> impl IntoElement {
             "lightmime {version} · {} ·",
             env!("CARGO_PKG_AUTHORS")
         ))
-        .child(link(theme, "Docs", env!("CARGO_PKG_HOMEPAGE")))
+        .child(link(
+            theme,
+            "Docs",
+            concat!(env!("CARGO_PKG_HOMEPAGE"), "/docs/"),
+        ))
         .child("·")
         .child(link(theme, "Star on GitHub", env!("CARGO_PKG_REPOSITORY")))
 }
