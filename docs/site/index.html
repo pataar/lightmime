@@ -611,6 +611,7 @@ footer a { color: var(--muted); }
             <div class="tabs">
                 <div class="tablist" role="tablist" aria-label="Installation method">
                     <button type="button" role="tab" id="tab-flatpak" aria-controls="panel-flatpak" aria-selected="true">Flatpak</button>
+                    <button type="button" role="tab" id="tab-deb" aria-controls="panel-deb" aria-selected="false" tabindex="-1">Debian, Ubuntu</button>
                     <button type="button" role="tab" id="tab-binary" aria-controls="panel-binary" aria-selected="false" tabindex="-1">Binary</button>
                     <button type="button" role="tab" id="tab-cargo" aria-controls="panel-cargo" aria-selected="false" tabindex="-1">Cargo</button>
                     <button type="button" role="tab" id="tab-source" aria-controls="panel-source" aria-selected="false" tabindex="-1">Source</button>
@@ -619,6 +620,11 @@ footer a { color: var(--muted); }
                     <p>Recommended. This adds lightmime's own Flatpak repository, so new releases arrive through <code>flatpak update</code> or your software centre. The runtime comes from Flathub.</p>
 <pre><code><span class="prompt">$ </span>flatpak install --user https://lightmime.pataar.nl/flatpak/lightmime.flatpakref</code></pre>
                     <p>Or <a href="/flatpak/lightmime.flatpakref">download lightmime.flatpakref</a> and open it with GNOME Software or Discover. <a href="/docs/install.html#flatpak">Install</a> shows how to add the repository by hand.</p>
+                </div>
+                <div class="tabpanel" role="tabpanel" id="panel-deb" aria-labelledby="tab-deb" hidden>
+                    <p>A <code>.deb</code> from the <a href="https://github.com/pataar/lightmime/releases/latest">latest release</a>, for Debian 13, Ubuntu 24.04 and later. apt brings the libraries, launcher entry and icons. It does not update itself; <a href="/docs/install.html#debian-and-ubuntu">Install</a> has the details.</p>
+<pre><code><span class="prompt">$ </span>curl -LO https://github.com/pataar/lightmime/releases/latest/download/lightmime-x86_64.deb
+<span class="prompt">$ </span>sudo apt install ./lightmime-x86_64.deb</code></pre>
                 </div>
                 <div class="tabpanel" role="tabpanel" id="panel-binary" aria-labelledby="tab-binary">
                     <p>A tarball from the <a href="https://github.com/pataar/lightmime/releases/latest">latest release</a>. It needs glibc 2.39 or newer and uses your system's GStreamer and OpenSSL; <a href="/docs/install.html#binary">Install</a> lists the packages per distribution and how to add the launcher entry.</p>

@@ -67,13 +67,13 @@ are built for x86_64 and aarch64.
 flatpak install --user https://lightmime.pataar.nl/flatpak/lightmime.flatpakref
 ```
 
-Release binaries and building from source are under [Install](https://lightmime.pataar.nl/docs/install.html). Then follow
+A `.deb` for Debian and Ubuntu, release binaries and building from source are under [Install](https://lightmime.pataar.nl/docs/install.html). Then follow
 the [Quickstart](https://lightmime.pataar.nl/docs/quickstart.html): pair, choose an area, press Start.
 
 This adds lightmime's Flatpak repository, so `flatpak update` brings new releases; the runtime comes from Flathub.
 
-You don't need a Hue Sync Box or a Hue account: lightmime pairs with the bridge on your network. The release tarballs
-need glibc 2.39 or newer; the Flatpak runs anywhere Flatpak does.
+You don't need a Hue Sync Box or a Hue account: lightmime pairs with the bridge on your network. The `.deb` and the
+release tarballs need glibc 2.39 or newer; the Flatpak runs anywhere Flatpak does.
 
 ## From the command line
 
@@ -91,7 +91,7 @@ See the [CLI reference](https://lightmime.pataar.nl/docs/cli.html) and [Configur
 
 ## Desktop integration
 
-The Flatpak brings its launcher entry and icons. For a binary or source install, add them for the launcher entry,
+The Flatpak and the `.deb` bring their launcher entry and icons. For a binary or source install, add them for the launcher entry,
 window icon and tray icon:
 
 ```sh

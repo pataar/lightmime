@@ -22,6 +22,12 @@ For a tray icon at login rather than a headless service, use **Start at login** 
 The unit in [`contrib/lightmime.service`](https://github.com/pataar/lightmime/blob/main/contrib/lightmime.service)
 starts with your graphical session and restarts after a failure.
 
+The `.deb` installs it already; enable it:
+
+```sh
+systemctl --user enable --now lightmime
+```
+
 For a binary or source install in `~/.local/bin`:
 
 ```sh

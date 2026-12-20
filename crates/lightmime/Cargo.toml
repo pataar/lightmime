@@ -43,3 +43,26 @@ zbus = { version = "5.19.0", default-features = false, features = ["tokio"] }
 
 [lints]
 workspace = true
+
+# The .deb for Debian and Ubuntu, built by packaging/linux/deb.sh (not plain `cargo deb`, which lacks the unit file).
+[package.metadata.deb]
+name = "lightmime"
+maintainer = "pataar <3403851+pataar@users.noreply.github.com>"
+copyright = "pataar"
+license-file = ["../../LICENSE-MIT", "0"]
+extended-description = "Captures the screen through the desktop's screen-cast portal and streams its colours to a Philips Hue Entertainment area."
+section = "utils"
+# $auto finds what the binary links; the rest are GStreamer plugins and libraries that gpui and the portal load at run time.
+depends = "$auto, gstreamer1.0-pipewire, gstreamer1.0-plugins-base, libvulkan1, libwayland-client0, libxkbcommon-x11-0, xdg-desktop-portal"
+assets = [
+  ["target/release/lightmime", "usr/bin/", "755"],
+  # Written by deb.sh: the unit in contrib/ runs ~/.local/bin/lightmime.
+  ["target/release/lightmime.service", "usr/lib/systemd/user/", "644"],
+  ["../../contrib/io.github.pataar.lightmime.desktop", "usr/share/applications/", "644"],
+  ["../../packaging/linux/io.github.pataar.lightmime.metainfo.xml", "usr/share/metainfo/", "644"],
+  ["../../assets/icons/hicolor/*/apps/*.svg", "usr/share/icons/hicolor/", "644"],
+  ["../../contrib/config.example.toml", "usr/share/doc/lightmime/", "644"],
+  ["../../README.md", "usr/share/doc/lightmime/", "644"],
+  ["../../LICENSE-APACHE", "usr/share/doc/lightmime/", "644"],
+  ["../../LICENSE-MIT", "usr/share/doc/lightmime/", "644"],
+]
