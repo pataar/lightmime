@@ -1,4 +1,4 @@
-# Builds the release binaries and Flatpak bundles for x86_64 and aarch64 and publishes them as a GitHub release when a
+# Builds the release binaries, .debs and Flatpak bundles for x86_64 and aarch64 and publishes them as a GitHub release when a
 # version tag is pushed. A pull request that touches packaging runs the same build without publishing.
 name: Release
 
@@ -64,6 +64,21 @@ jobs:
           cp -r contrib "dist/$name/"
           tar -C dist -cJf "dist/$name.tar.xz" "$name"
           rm -r "dist/$name"
+      - uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2.91.1
+        with:
+          tool: cargo-deb
+      # On ubuntu-24.04, the oldest release the binary's glibc runs on, so the dependencies hold on newer ones too.
+      - name: Build the .deb
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: packaging/linux/deb.sh "$PWD/dist/lightmime-$ARCH.deb"
+      - name: Smoke test the .deb
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: |
+          sudo apt-get install -y --no-install-recommends "./dist/lightmime-$ARCH.deb"
+          /usr/bin/lightmime --version
+          grep -q '^ExecStart=/usr/bin/lightmime run$' /usr/lib/systemd/user/lightmime.service
       - name: Build the Flatpak bundle
         env:
           ARCH: ${{ matrix.arch }}
@@ -124,7 +139,7 @@ jobs:
           flatpak install --user https://lightmime.pataar.nl/flatpak/lightmime.flatpakref
           ```
 
-          A Flatpak installed from lightmime's repository updates with `flatpak update`. The tarballs below hold the binary for a native install; see [Install](https://lightmime.pataar.nl/docs/install.html) for the packages it needs, and the [Quickstart](https://lightmime.pataar.nl/docs/quickstart.html) to pair and start syncing.
+          A Flatpak installed from lightmime's repository updates with `flatpak update`. On Debian 13 or Ubuntu 24.04 and later, `sudo apt install ./lightmime-<arch>.deb` installs the native package below; it does not update itself. The tarballs hold the binary for other distributions; see [Install](https://lightmime.pataar.nl/docs/install.html) for the packages it needs, and the [Quickstart](https://lightmime.pataar.nl/docs/quickstart.html) to pair and start syncing.
           EOF
           fi
       - env:

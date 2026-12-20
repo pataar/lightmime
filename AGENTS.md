@@ -50,8 +50,9 @@ docs/                      Pages site: build.sh assembles site/ (landing page, C
                            (book.toml, src/, theme/) at /docs/, a sitemap and redirects from old URLs; also the Flatpak repo
 packaging/aur/             PKGBUILD for `lightmime-bin`, update.sh (version + checksums), publish.sh (push to the AUR);
                            not on the AUR yet (registration closed), so the docs do not mention it
-packaging/linux/           metainfo, Flatpak manifest + launcher, flatpak.sh (bundle), flatpak-repo.sh (site repo), apt build deps
-.github/workflows/         ci.yml, docs.yml (Pages), release.yml (tag → binaries + Flatpak → GitHub release)
+packaging/linux/           metainfo, Flatpak manifest + launcher, flatpak.sh (bundle), flatpak-repo.sh (site repo), apt build deps,
+                           deb.sh (.deb via cargo-deb; its settings are [package.metadata.deb] in crates/lightmime/Cargo.toml)
+.github/workflows/         ci.yml, docs.yml (Pages), release.yml (tag → binaries + .deb + Flatpak → GitHub release)
 ```
 
 ## Architecture rules
@@ -200,7 +201,7 @@ one tagged and shown everywhere) is semver for the public contracts above (D-Bus
 API has no outside users, and cargo-semver-checks bumps their minor version on a break. Merging it makes release-plz publish the three
 crates to crates.io (core, gui, then the binary; trusted publishing via OIDC)
 and push the `vX.Y.Z` tag (with `RELEASE_PLZ_TOKEN`, so the tag starts workflows). `release.yml` checks
-the tag matches, builds the tarballs and Flatpak bundles (x86_64, aarch64),
+the tag matches, builds the tarballs, .debs and Flatpak bundles (x86_64, aarch64),
 creates the GitHub release and triggers `docs.yml`, which imports the bundles
 into the Flatpak repo on the site (signed when the `FLATPAK_GPG_PRIVATE_KEY`
 secret is set). Its `aur` job then pushes `packaging/aur/PKGBUILD`, with the

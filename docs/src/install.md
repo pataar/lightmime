@@ -1,5 +1,5 @@
-<!-- title: Install lightmime on Linux: Flatpak, binary or Cargo - lightmime -->
-<!-- description: Install lightmime from its Flatpak repository, a release tarball, crates.io or source, on x86_64 and aarch64, with the packages each Linux distribution needs. -->
+<!-- title: Install lightmime on Linux: Flatpak, .deb, binary or Cargo - lightmime -->
+<!-- description: Install lightmime from its Flatpak repository, a .deb, a release tarball, crates.io or source, on x86_64 and aarch64, with the packages each Linux distribution needs. -->
 
 # Install
 
@@ -7,6 +7,7 @@
 |---|---|
 | Flatpak repository | `flatpak install --user https://lightmime.pataar.nl/flatpak/lightmime.flatpakref`, see [below](#flatpak) |
 | Flatpak bundle | `lightmime-<arch>.flatpak` from the [latest release](https://github.com/pataar/lightmime/releases/latest) |
+| Debian, Ubuntu | `lightmime-<arch>.deb` from the [latest release](https://github.com/pataar/lightmime/releases/latest), see [below](#debian-and-ubuntu) |
 | Binary | `lightmime-<arch>-unknown-linux-gnu.tar.xz` from the [latest release](https://github.com/pataar/lightmime/releases/latest), see [below](#binary) |
 | crates.io | `cargo install --locked lightmime`, see [below](#from-source) |
 | From source | `cargo install --path crates/lightmime`, see [below](#from-source) |
@@ -55,6 +56,20 @@ A single release can also be installed from its bundle, without the repository. 
 ```sh
 flatpak install --user lightmime-x86_64.flatpak
 ```
+
+## Debian and Ubuntu
+
+Each release has a `.deb` for Debian 13, Ubuntu 24.04 and later. apt installs the libraries it needs, the launcher
+entry, the icons and a systemd user unit for `lightmime run`. It does not update itself; for updates, use the
+[Flatpak](#flatpak).
+
+```sh
+curl -LO https://github.com/pataar/lightmime/releases/latest/download/lightmime-x86_64.deb
+sudo apt install ./lightmime-x86_64.deb
+```
+
+On 64-bit Arm, take `lightmime-aarch64.deb`. To install a new release, do the same again
+with its `.deb`.
 
 ## Binary
 
@@ -107,7 +122,7 @@ cargo install --locked lightmime --no-default-features
 
 ## Desktop integration
 
-The Flatpak brings its own launcher entry and icons. For a binary or source install, add them yourself so the app
+The Flatpak and the `.deb` bring their own launcher entry and icons. For a binary or source install, add them yourself so the app
 shows up in the launcher and the window and tray get their icons:
 
 ```sh
@@ -119,6 +134,7 @@ cp -r assets/icons/hicolor ~/.local/share/icons/
 
 ```sh
 flatpak uninstall --user io.github.pataar.lightmime   # Flatpak; add --delete-data to remove its config
+sudo apt remove lightmime                             # .deb
 rm ~/.local/bin/lightmime                             # binary or source install
 ```
 
