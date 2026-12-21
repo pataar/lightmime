@@ -4,11 +4,15 @@ use std::cell::Cell;
 use std::rc::Rc;
 
 use gpui::{
-    App, Bounds, ClickEvent, Context, Div, ElementId, FocusHandle, KeyDownEvent, MouseButton,
-    Pixels, SharedString, Stateful, Window, canvas, div, prelude::*, px, relative,
+    AnimationExt, App, Bounds, BoxShadow, ClickEvent, Context, Div, ElementId, FocusHandle,
+    FontWeight, KeyDownEvent, MouseButton, Pixels, SharedString, Stateful, Window, canvas, div,
+    hsla, prelude::*, px, relative,
 };
 
-use crate::theme::Theme;
+use crate::motion;
+use crate::theme::{Theme, UiFont};
+
+const CONTROL_RADIUS: Pixels = px(10.);
 
 #[derive(Clone, Copy, PartialEq)]
 pub enum ButtonKind {
@@ -25,20 +29,23 @@ pub fn button(
     on_click: impl Fn(&ClickEvent, &mut Window, &mut App) + 'static,
 ) -> Stateful<Div> {
     let (bg, fg, border) = match kind {
-        ButtonKind::Primary => (theme.accent, theme.accent_text, theme.accent),
+        ButtonKind::Primary => (theme.primary, theme.primary_text, theme.primary),
         ButtonKind::Plain => (theme.surface, theme.text, theme.border),
     };
     let base = div()
         .id(id)
-        .px_3()
-        .py_1p5()
-        .rounded_md()
+        .flex_none()
+        .h(px(40.))
+        .px_4()
+        .rounded(CONTROL_RADIUS)
         .border_1()
         .border_color(border)
         .bg(bg)
         .text_color(fg)
         .text_sm()
+        .font_weight(FontWeight::MEDIUM)
         .flex()
+        .items_center()
         .justify_center()
         .child(label.into());
     if enabled {
@@ -112,15 +119,18 @@ impl Render for TextInput {
                 cx.listener(|this, _, window, cx| window.focus(&this.focus, cx)),
             )
             .flex_1()
-            .px_2()
-            .py_1p5()
-            .rounded_md()
+            .min_w_0()
+            .h(px(40.))
+            .px_3()
+            .rounded(CONTROL_RADIUS)
+            .overflow_hidden()
             .border_1()
             .border_color(if focused { theme.accent } else { theme.border })
             .bg(theme.surface)
             .text_sm()
             .cursor_text()
             .flex()
+            .items_center()
             .child(if empty {
                 div()
                     .text_color(theme.muted)
@@ -141,13 +151,14 @@ impl Render for TextInput {
 }
 
 /// Half the slider knob's width.
-const KNOB: Pixels = px(8.);
+const KNOB: Pixels = px(9.);
 
 /// A horizontal slider over 0..1. The caller keeps `bounds` between renders so
-/// a click can be turned into a value.
+/// a click can be turned into a value. `mark` puts a tick under the track, at the neutral value.
 pub fn slider(
     id: impl Into<ElementId>,
     fraction: f32,
+    mark: Option<f32>,
     bounds: Rc<Cell<Bounds<Pixels>>>,
     theme: Theme,
     on_change: impl Fn(&f32, &mut Window, &mut App) + 'static,
@@ -173,7 +184,7 @@ pub fn slider(
     div()
         .id(id)
         .relative()
-        .h(px(22.))
+        .h(px(28.))
         .w_full()
         .flex()
         .items_center()
@@ -208,6 +219,19 @@ pub fn slider(
                 .right(KNOB)
                 .flex()
                 .items_center()
+                .when_some(mark, |this, mark| {
+                    this.child(
+                        div()
+                            .absolute()
+                            .left(relative(mark))
+                            .bottom(px(1.))
+                            .ml(px(-1.))
+                            .w(px(2.))
+                            .h(px(5.))
+                            .rounded(px(1.))
+                            .bg(theme.muted),
+                    )
+                })
                 .child(
                     div()
                         .absolute()
@@ -215,9 +239,8 @@ pub fn slider(
                         .ml(-KNOB)
                         .size(KNOB * 2.)
                         .rounded_full()
-                        .border_2()
-                        .border_color(theme.accent)
-                        .bg(theme.surface),
+                        .bg(theme.knob)
+                        .shadow(knob_shadow()),
                 ),
         )
         .on_mouse_down(MouseButton::Left, move |event, window, cx| {
@@ -236,22 +259,70 @@ pub fn slider(
 
 /// An on/off switch.
 pub fn switch(
-    id: impl Into<ElementId>,
+    id: &'static str,
     on: bool,
     theme: Theme,
     on_click: impl Fn(&ClickEvent, &mut Window, &mut App) + 'static,
-) -> Stateful<Div> {
+) -> impl IntoElement {
     div()
         .id(id)
+        .relative()
         .flex_none()
-        .w(px(36.))
-        .h(px(20.))
-        .p(px(2.))
+        .w(px(38.))
+        .h(px(22.))
         .rounded_full()
-        .flex()
-        .when(on, Styled::justify_end)
-        .bg(if on { theme.accent } else { theme.border })
         .cursor_pointer()
         .on_click(on_click)
-        .child(div().size(px(16.)).rounded_full().bg(theme.surface))
+        .with_spring(
+            SharedString::from(format!("{id}-knob")),
+            motion::control(on),
+            move |this, phase| {
+                this.bg(motion::mix(phase, theme.border, theme.accent))
+                    .child(
+                        div()
+                            .absolute()
+                            .top(px(2.))
+                            .left(phase.interpolate(px(2.), px(18.)))
+                            .size(px(18.))
+                            .rounded_full()
+                            .bg(theme.knob)
+                            .shadow(knob_shadow()),
+                    )
+            },
+        )
+}
+
+/// Lifts a knob off its track; in the light style both are pale.
+fn knob_shadow() -> Vec<BoxShadow> {
+    vec![BoxShadow::new(px(0.), px(1.), hsla(0., 0., 0., 0.35)).blur_radius(px(3.))]
+}
+
+/// A line of text shown while the pointer rests on something.
+pub struct Tooltip(pub SharedString);
+
+impl Render for Tooltip {
+    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let theme = Theme::of(window, cx);
+        div()
+            .font_family(cx.global::<UiFont>().0.clone())
+            .max_w(px(280.))
+            .px_2()
+            .py_1()
+            .rounded_md()
+            .border_1()
+            .border_color(theme.border)
+            .bg(theme.surface)
+            .text_color(theme.text)
+            .text_xs()
+            .shadow_md()
+            .child(self.0.clone())
+    }
+}
+
+/// For `.tooltip()`: shows `text`.
+pub fn tooltip(
+    text: impl Into<SharedString>,
+) -> impl Fn(&mut Window, &mut App) -> gpui::AnyView + 'static {
+    let text = text.into();
+    move |_, cx| cx.new(|_| Tooltip(text.clone())).into()
 }

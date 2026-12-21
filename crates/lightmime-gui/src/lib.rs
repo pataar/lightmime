@@ -7,6 +7,7 @@
 mod autostart;
 mod decorations;
 mod icons;
+mod motion;
 mod theme;
 mod tray;
 mod view;
@@ -164,6 +165,7 @@ fn show_window(cx: &mut App) {
         return;
     }
 
+    motion::follow_desktop(cx);
     let shared = cx.global::<Ui>().shared.clone();
     let options = gpui::WindowOptions {
         window_bounds: Some(WindowBounds::Windowed(Bounds::centered(

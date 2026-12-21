@@ -51,6 +51,8 @@ fn screenshots() {
     cx.update(|cx| {
         let font = UiFont::pick(cx);
         cx.set_global(font);
+        // Nothing halfway in the pictures.
+        cx.set_reduce_motion(true);
     });
 
     for (name, appearance) in [
@@ -60,7 +62,7 @@ fn screenshots() {
         cx.update(|cx| cx.set_global(ForceAppearance(appearance)));
         let shared = shared.clone();
         let window = cx
-            .open_window(size(px(440.), px(1136.)), |window, cx| {
+            .open_window(size(px(440.), px(700.)), |window, cx| {
                 cx.new(|cx| {
                     let mut view = MainView::new(shared, window, cx);
                     view.show_demo();

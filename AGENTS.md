@@ -36,8 +36,9 @@ crates/lightmime/          the `lightmime` binary
 crates/lightmime-gui/      window + tray; library called by `lightmime gui`, no config file or MQTT knowledge
   src/lib.rs               run(Options), Store trait (persistence is the binary's job), app-level window/tray wiring
   src/view.rs              MainView: status, pairing, areas, sliders, start (and sync) at login
-  src/widgets.rs           button, TextInput (minimal), slider, switch; gpui has none built in
+  src/widgets.rs           button, TextInput (minimal), slider, switch, tooltip; gpui has none built in
   src/decorations.rs       titlebar, border and resize margin when the compositor wants client-side decorations (GNOME)
+  src/motion.rs            springs and fades for state changes; follows the desktop's reduced motion setting
   src/theme.rs             brand palette light/dark, UiFont (picks an installed font), ForceAppearance
   src/tray.rs              ksni StatusNotifierItem; Show/Quit go to gpui over a channel, start/stop to the Engine
   src/autostart.rs         Background portal in Flatpak, ~/.config/autostart file otherwise
@@ -60,7 +61,7 @@ packaging/linux/           metainfo, Flatpak manifest + launcher, flatpak.sh (bu
 - `lightmime-core` stays frontend-agnostic: no MQTT, CLI or GUI code there.
   Frontends interact only through `Engine` (`spawn`, `start`, `stop`, `toggle`,
   `stop_and_wait` (before exiting), `set_bridge`, `status`/`subscribe`, `settings`/`subscribe_settings`/`update_settings`,
-  `subscribe_colors`; the window draws its room map and background from the latter while syncing).
+  `subscribe_colors`; the window draws its room map from the latter while syncing).
   `lightmime-gui` embeds `Engine` the same way the daemon does; with MQTT on,
   both share one engine in the `gui` process.
 - The engine is an actor on the tokio runtime; frame streaming runs on a
@@ -106,9 +107,15 @@ packaging/linux/           metainfo, Flatpak manifest + launcher, flatpak.sh (bu
 - `ashpd` must use the `async-io` feature everywhere: gpui enables it, and
   ashpd refuses to build with both `async-io` and `tokio`.
 - On GNOME Wayland Mutter offers no server-side decorations and gpui draws
-  none, so `decorations::frame` draws the titlebar itself. It is a no-op when
+  none, so `decorations::frame` draws the titlebar itself, over the dark top of the window. It is a no-op when
   the window manager decorates (Plasma, X11); the headless screenshots always
   take that path, so they do not show the GNOME titlebar.
+- gpui limits to design around: gradients are linear with two colours (`picture` puts several side by
+  side), children clip to rectangles, not rounded corners (`decorations::corner_radius`), and shadows
+  stack by their size without the blur, so big ones need a layer of their own (`glow_layer`).
+- Animate state changes with `motion` (`with_spring` on the element, `fade_in` for what appears). A
+  spring's or animation's id must be unique among its siblings. A repeating animation keeps the window drawing,
+  so leave it out of the tree when it is not visible.
 - Closing the window keeps the app in the tray; without a tray (no
   StatusNotifierWatcher) it quits. SIGINT/SIGTERM quit like the tray's Quit,
   so the area is always released.
