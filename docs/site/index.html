@@ -176,13 +176,13 @@ header.top nav a:hover { color: var(--accent); }
     z-index: -1;
 }
 .shot img { border-radius: var(--radius); box-shadow: 0 20px 60px rgba(12, 13, 24, 0.35); }
-/* Hover targets over the room map's dots, placed in the window's own 440 × 1136 px. Names and
+/* Hover targets over the room map's dots, placed in the window's own 440 × 700 px. Names and
    positions follow MainView::show_demo in crates/lightmime-gui/src/view.rs. */
 .lights { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
 .lights li {
     position: absolute;
     left: calc(var(--x) / 440 * 100%);
-    top: calc(var(--y) / 1136 * 100%);
+    top: calc(var(--y) / 700 * 100%);
     width: 22px;
     height: 22px;
     translate: -50% -50%;
@@ -501,16 +501,16 @@ footer a { color: var(--muted); }
                     <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="/docs/images/window-dark.webp">
                     <source media="(prefers-color-scheme: dark)" srcset="/docs/images/window-dark.png">
                     <source type="image/webp" srcset="/docs/images/window-light.webp">
-                    <img src="/docs/images/window-light.png" width="440" height="1136" fetchpriority="high"
+                    <img src="/docs/images/window-light.png" width="440" height="700" fetchpriority="high"
                         alt="The lightmime window while syncing to a Hue entertainment area with six lights">
                 </picture>
                 <ul class="lights" aria-label="The lights in the screenshot">
-                    <li tabindex="0" style="--x: 124; --y: 72.6"><span>Floor lamp left</span></li>
-                    <li tabindex="0" style="--x: 124; --y: 132"><span>Hue Play left</span></li>
-                    <li tabindex="0" style="--x: 191.2; --y: 51"><span>TV lightstrip (1/2)</span></li>
-                    <li tabindex="0" style="--x: 258.4; --y: 51"><span>TV lightstrip (2/2)</span></li>
-                    <li tabindex="0" style="--x: 316; --y: 83.4"><span>Floor lamp right</span></li>
-                    <li tabindex="0" style="--x: 316; --y: 137.4"><span>Hue Play right</span></li>
+                    <li tabindex="0" style="--x: 116; --y: 57.4"><span>Floor lamp left</span></li>
+                    <li tabindex="0" style="--x: 116; --y: 121.8"><span>Hue Play left</span></li>
+                    <li tabindex="0" style="--x: 188.8; --y: 34"><span>TV lightstrip (1/2)</span></li>
+                    <li tabindex="0" style="--x: 261.6; --y: 34"><span>TV lightstrip (2/2)</span></li>
+                    <li tabindex="0" style="--x: 324; --y: 69.1"><span>Floor lamp right</span></li>
+                    <li tabindex="0" style="--x: 324; --y: 127.6"><span>Hue Play right</span></li>
                 </ul>
             </div>
         </div>

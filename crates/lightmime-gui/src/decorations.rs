@@ -14,7 +14,7 @@ use gpui::{
     prelude::*, px,
 };
 
-use crate::theme::Theme;
+use crate::theme::{self, Theme};
 
 /// Invisible margin around the window: the shadow is drawn there and the
 /// pointer resizes the window from it.
@@ -28,8 +28,26 @@ const BUTTON_SIZE: Pixels = px(24.);
 #[derive(Clone, Default)]
 pub struct Drag(Rc<Cell<bool>>);
 
+/// How far the titlebar reaches over the top of the content; zero when the window manager draws it.
+pub fn titlebar_height(window: &Window) -> Pixels {
+    match window.window_decorations() {
+        Decorations::Client { .. } => TITLEBAR_HEIGHT,
+        Decorations::Server => px(0.),
+    }
+}
+
+/// Radius of the window's corners inside its border. gpui clips children to rectangles only, so
+/// what the content paints in the corners has to be rounded by itself.
+pub fn corner_radius(window: &Window) -> Pixels {
+    match window.window_decorations() {
+        Decorations::Client { tiling } if !tiling.is_tiled() => RADIUS - px(1.),
+        _ => px(0.),
+    }
+}
+
 /// Wraps `content` in a titlebar, border, shadow and resize margin when the
-/// window has client-side decorations; returns it unchanged otherwise.
+/// window has client-side decorations; returns it unchanged otherwise. The titlebar has no
+/// background: it lies over the top [`titlebar_height`] of the content, which must be dark there.
 pub fn frame(
     window: &mut Window,
     theme: Theme,
@@ -45,9 +63,8 @@ pub fn frame(
 
     let body = div()
         .id("window-body")
+        .relative()
         .size_full()
-        .flex()
-        .flex_col()
         .overflow_hidden()
         .bg(theme.bg)
         .border_color(theme.border)
@@ -63,8 +80,8 @@ pub fn frame(
         })
         // Pointer moves over the content need no resize cursor update.
         .on_mouse_move(|_, _, cx| cx.stop_propagation())
-        .child(titlebar(window, theme, title.into(), drag))
-        .child(div().flex_1().min_h(px(0.)).child(content));
+        .child(content)
+        .child(titlebar(window, title.into(), drag));
 
     div()
         .id("window-frame")
@@ -97,7 +114,7 @@ pub fn frame(
         .into_any_element()
 }
 
-fn titlebar(window: &Window, theme: Theme, title: SharedString, drag: &Drag) -> impl IntoElement {
+fn titlebar(window: &Window, title: SharedString, drag: &Drag) -> impl IntoElement {
     let controls = window.window_controls();
     let pressed = drag.0.clone();
     let released = drag.0.clone();
@@ -105,13 +122,15 @@ fn titlebar(window: &Window, theme: Theme, title: SharedString, drag: &Drag) -> 
 
     div()
         .id("titlebar")
-        .flex_none()
+        .absolute()
+        .top_0()
+        .left_0()
+        .w_full()
         .h(TITLEBAR_HEIGHT)
         .px_2()
         .flex()
         .items_center()
-        .border_b_1()
-        .border_color(theme.border)
+        .text_color(theme::paper())
         // Balances the close button so the title stays centred.
         .child(div().flex_none().size(BUTTON_SIZE))
         .child(
@@ -123,7 +142,7 @@ fn titlebar(window: &Window, theme: Theme, title: SharedString, drag: &Drag) -> 
                 .font_weight(FontWeight::SEMIBOLD)
                 .child(title),
         )
-        .child(close_button(theme))
+        .child(close_button())
         .on_mouse_down(MouseButton::Left, move |event, window, _| {
             if event.click_count == 2 && controls.maximize {
                 pressed.set(false);
@@ -145,8 +164,8 @@ fn titlebar(window: &Window, theme: Theme, title: SharedString, drag: &Drag) -> 
         })
 }
 
-fn close_button(theme: Theme) -> impl IntoElement {
-    let colour = theme.text;
+fn close_button() -> impl IntoElement {
+    let colour = theme::paper();
     div()
         .id("close")
         .flex_none()
@@ -155,8 +174,8 @@ fn close_button(theme: Theme) -> impl IntoElement {
         .flex()
         .items_center()
         .justify_center()
-        .bg(theme.border)
-        .hover(|style| style.opacity(0.8))
+        .bg(colour.opacity(0.12))
+        .hover(move |style| style.bg(colour.opacity(0.24)))
         .cursor_pointer()
         // Keep the titlebar from starting a move under the click.
         .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())

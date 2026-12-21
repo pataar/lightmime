@@ -3,17 +3,37 @@
 
 use gpui::{App, Global, Hsla, SharedString, Window, WindowAppearance, rgb};
 
+/// The brand's Night: the room behind the lights is dark in both appearances.
+pub fn night() -> Hsla {
+    rgb(0x0c0d18).into()
+}
+
+/// The brand's Paper: text on [`night`].
+pub fn paper() -> Hsla {
+    rgb(0xf4f2ff).into()
+}
+
 #[derive(Clone, Copy)]
 pub struct Theme {
+    /// The panel with the settings.
     pub bg: Hsla,
+    /// Tiles, fields and plain buttons on the panel.
     pub surface: Hsla,
+    /// Between sections.
+    pub divider: Hsla,
+    /// Around controls, and the unfilled part of sliders and switches.
     pub border: Hsla,
     pub text: Hsla,
     pub muted: Hsla,
     pub accent: Hsla,
-    pub accent_text: Hsla,
+    /// Text in the accent colour, with enough contrast on `bg`.
+    pub link: Hsla,
+    /// The main button; darker than `accent`, so white text on it is readable.
+    pub primary: Hsla,
+    pub primary_text: Hsla,
+    pub knob: Hsla,
     pub danger: Hsla,
-    pub success: Hsla,
+    pub danger_bg: Hsla,
 }
 
 /// Overrides the desktop's light or dark preference (used for screenshots).
@@ -34,29 +54,37 @@ impl Theme {
 
     fn light() -> Self {
         Self {
-            bg: rgb(0xf4f2ff).into(),
-            surface: rgb(0xffffff).into(),
-            border: rgb(0xdedbf2).into(),
+            bg: rgb(0xffffff).into(),
+            surface: rgb(0xf7f5ff).into(),
+            divider: rgb(0xe9e6f7).into(),
+            border: rgb(0xd3cfeb).into(),
             text: rgb(0x14152a).into(),
             muted: rgb(0x5d5f7d).into(),
             accent: rgb(0x7c5cff).into(),
-            accent_text: rgb(0xffffff).into(),
-            danger: rgb(0xd0365f).into(),
-            success: rgb(0x0f9fbf).into(),
+            link: rgb(0x6341e0).into(),
+            primary: rgb(0x6d4cf0).into(),
+            primary_text: rgb(0xffffff).into(),
+            knob: rgb(0xffffff).into(),
+            danger: rgb(0xa81f45).into(),
+            danger_bg: rgb(0xfdeaf0).into(),
         }
     }
 
     fn dark() -> Self {
         Self {
-            bg: rgb(0x0c0d18).into(),
+            bg: rgb(0x14152a).into(),
             surface: rgb(0x1c1d33).into(),
-            border: rgb(0x2c2d4a).into(),
+            divider: rgb(0x25263f).into(),
+            border: rgb(0x363757).into(),
             text: rgb(0xf4f2ff).into(),
             muted: rgb(0xa3a4c4).into(),
             accent: rgb(0x8f74ff).into(),
-            accent_text: rgb(0xffffff).into(),
-            danger: rgb(0xf0479b).into(),
-            success: rgb(0x22c7e8).into(),
+            link: rgb(0xa78fff).into(),
+            primary: rgb(0x6d4cf0).into(),
+            primary_text: rgb(0xffffff).into(),
+            knob: rgb(0xf4f2ff).into(),
+            danger: rgb(0xff9ac9).into(),
+            danger_bg: rgb(0x3a1a36).into(),
         }
     }
 }
