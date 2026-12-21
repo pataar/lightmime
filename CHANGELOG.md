@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0](https://github.com/pataar/lightmime/compare/v1.0.1...v1.1.0) - 2026-12-21
+
+### Added
+
+- ship a .deb for Debian and Ubuntu with each release ([#69](https://github.com/pataar/lightmime/pull/69))
+- *(gui)* redesign the window and animate its state changes ([#71](https://github.com/pataar/lightmime/pull/71))
+
 ## [1.0.1](https://github.com/pataar/lightmime/compare/v1.0.0...v1.0.1) - 2026-12-18
 
 ### Fixed
