@@ -1,8 +1,8 @@
 # lightmime brand
 
-The mark is a screen whose colours spill onto the wall behind it: the lights
-mimicking the picture. The wordmark is drawn as monoline strokes (no font
-needed), with the two i-dots as the warm and cool ends of the spectrum.
+The mark is a screen with its colours on the wall behind it: the ring repeats
+the picture, a little softer, the way the lights mimic it. The wordmark is drawn
+as monoline strokes (no font needed) in one plain colour.
 
 ## Files
 
@@ -16,7 +16,21 @@ needed), with the two i-dots as the warm and cool ends of the spectrum.
 | `lightmime-wordmark.svg` | Wordmark alone, for light backgrounds. |
 | `export.sh` | Renders the app icon (the small drawings at their sizes) to PNGs in a `hicolor` icon theme tree (needs `rsvg-convert`). |
 
-## Colours
+## Colours of the mark
+
+| Name | Hex | Role |
+| --- | --- | --- |
+| Fire | `#FF4A1C` | Left end |
+| Amber | `#FFA94D` | Warm side of the middle |
+| Sky | `#7CC6FF` | Cool side of the middle |
+| Ice | `#1F63FF` | Right end |
+
+They run left to right, with stops at 0, 44, 56 and 100 %. Keep the step in the
+middle short: a longer blend between orange and blue turns grey. The screen has
+the colours at full strength; the ring has them at 60 %, the app icon's tile at
+72 % over Night.
+
+## Colours of the app and the website
 
 | Name | Hex | Role |
 | --- | --- | --- |
@@ -36,5 +50,5 @@ The spectrum always runs Ember → Orchid → Violet → Glacier, left to right
 
 - Write the name in lowercase: lightmime, also at the start of a sentence.
 - Keep clear space around the logo of at least the height of the wordmark's x-height.
-- Don't recolour the i-dots or the spectrum, and don't put the logo on busy imagery.
-- Use the symbolic icon below 32 px; the full icon loses its glow at that size.
+- Don't recolour the mark, don't make the ring as bright as the screen, and don't put the logo on busy imagery.
+- Use the symbolic icon where the desktop wants one colour, like the tray.
