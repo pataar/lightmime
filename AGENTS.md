@@ -97,9 +97,8 @@ packaging/linux/           metainfo, Flatpak manifest + launcher, flatpak.sh (bu
 
 ## GUI notes
 
-- gpui comes from `gpui-pre` / `gpui-pre-platform` (crates.io snapshots of
-  Zed's gpui, renamed to `gpui` / `gpui_platform` in Cargo.toml). The crates.io
-  `gpui` 0.2 does not build against current libc. Bump all `gpui-pre*` together.
+- gpui and gpui_platform come from https://github.com/zed-industries/gpui (crates.io `gpui`,
+  `gpui_platform`). Bump them together; release notes and a migration guide are on gpui.rs.
 - gpui runs on the main thread (`block_in_place` in `main.rs`); network calls
   from the window go to the engine's tokio runtime (`MainView::run_job`),
   because reqwest needs tokio. tokio `watch`/`mpsc` receivers are awaited from

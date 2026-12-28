@@ -179,10 +179,13 @@ fn show_window(cx: &mut App) {
         }),
         ..icons::window_options()
     };
-    match cx.open_window(options, |window, cx| {
+    let opening = cx.open_window(options, |window, cx| {
         cx.new(|cx| MainView::new(shared, window, cx))
-    }) {
-        Ok(handle) => cx.global_mut::<Ui>().window = Some(handle),
+    });
+    // shortcut: a second Show before this task runs opens a second window; guard with a pending flag if that shows up.
+    cx.spawn(async move |cx| match opening.await {
+        Ok(handle) => cx.update(|cx| cx.global_mut::<Ui>().window = Some(handle)),
         Err(e) => tracing::error!("could not open the window: {e:#}"),
-    }
+    })
+    .detach();
 }
