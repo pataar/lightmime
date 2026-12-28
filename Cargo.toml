@@ -8,7 +8,7 @@ edition = "2024"
 repository = "https://github.com/pataar/lightmime"
 license = "MIT OR Apache-2.0"
 homepage = "https://lightmime.pataar.nl"
-rust-version = "1.100"
+rust-version = "1.101"
 keywords = ["philips-hue", "ambilight", "wayland", "pipewire", "screen-capture"]
 categories = ["multimedia", "command-line-utilities"]
 
