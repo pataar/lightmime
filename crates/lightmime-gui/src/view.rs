@@ -1150,7 +1150,7 @@ fn glow_layer(glows: impl Fn(Size<Pixels>) -> Vec<Glow> + 'static) -> impl IntoE
     canvas(
         |_, _, _| {},
         move |bounds, (), window, _| {
-            window.paint_layer(bounds, |window| {
+            window.paint_layer(|window| {
                 for glow in glows(bounds.size) {
                     let middle = size(glow.radius * 2., glow.radius * 2.);
                     window.paint_drop_shadows(
