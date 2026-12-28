@@ -96,7 +96,7 @@ impl ksni::Tray for Tray {
         }
     }
 
-    fn activate(&mut self, _x: i32, _y: i32) {
+    fn activate(&mut self, _x: i32, _y: i32, _xdg_token: Option<String>) {
         let _ = self.actions.send(Action::Show);
     }
 
@@ -117,7 +117,7 @@ impl ksni::Tray for Tray {
                     "Start syncing"
                 }
                 .into(),
-                activate: Box::new(move |tray: &mut Self| {
+                activate: Box::new(move |tray: &mut Self, _| {
                     if syncing {
                         tray.engine.stop();
                     } else {
@@ -129,7 +129,7 @@ impl ksni::Tray for Tray {
             .into(),
             StandardItem {
                 label: "Open lightmime".into(),
-                activate: Box::new(|tray: &mut Self| {
+                activate: Box::new(|tray: &mut Self, _| {
                     let _ = tray.actions.send(Action::Show);
                 }),
                 ..Default::default()
@@ -139,7 +139,7 @@ impl ksni::Tray for Tray {
             StandardItem {
                 label: "Quit".into(),
                 icon_name: "application-exit".into(),
-                activate: Box::new(|tray: &mut Self| {
+                activate: Box::new(|tray: &mut Self, _| {
                     let _ = tray.actions.send(Action::Quit);
                 }),
                 ..Default::default()
