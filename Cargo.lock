@@ -3414,7 +3414,7 @@ dependencies = [
 
 [[package]]
 name = "lightmime"
-version = "1.2.0"
+version = "1.3.0"
 dependencies = [
  "anyhow",
  "clap",
@@ -3455,7 +3455,7 @@ dependencies = [
 
 [[package]]
 name = "lightmime-gui"
-version = "0.9.0"
+version = "0.9.1"
 dependencies = [
  "anyhow",
  "ashpd 0.13.13",
