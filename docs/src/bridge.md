@@ -79,7 +79,7 @@ rainbow, pairing, the area and the streaming connection all work. `--seconds` ch
 
 ## Without a Hue bridge
 
-[Bifrost](https://github.com/chrivers/bifrost) acts as a Hue bridge for lights paired with
+[Bifrost](https://github.com/duvholt/bifrost) acts as a Hue bridge for lights paired with
 [Zigbee2MQTT](https://www.zigbee2mqtt.io/), entertainment areas and streaming included. lightmime talks to it as to a
 real bridge; a user [reports it working](https://github.com/pataar/lightmime/issues/76). The differences:
 
