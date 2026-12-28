@@ -1,5 +1,5 @@
 <!-- title: Pair with the Hue bridge and set up an entertainment area - lightmime -->
-<!-- description: Pair lightmime with a Philips Hue bridge through its link button, reuse a Lumux pairing, and place the lights of an entertainment area so they match the screen. -->
+<!-- description: Pair lightmime with a Philips Hue bridge through its link button, reuse a Lumux pairing, use Bifrost instead of a bridge, and place the lights of an entertainment area so they match the screen. -->
 
 # Bridge and areas
 
@@ -76,3 +76,17 @@ lightmime test
 
 runs a colour sweep over the lights for eight seconds without capturing the screen. If the lights cycle through the
 rainbow, pairing, the area and the streaming connection all work. `--seconds` changes the duration.
+
+## Without a Hue bridge
+
+[Bifrost](https://github.com/duvholt/bifrost) acts as a Hue bridge for lights paired with
+[Zigbee2MQTT](https://www.zigbee2mqtt.io/), entertainment areas and streaming included. lightmime talks to it as to a
+real bridge; a user [reports it working](https://github.com/pataar/lightmime/issues/76). The differences:
+
+- Set up the entertainment areas in the Hue app, connected to Bifrost on your network. No Hue account is needed.
+- **Find** asks Signify's discovery service, which may not know Bifrost. If it shows nothing, type Bifrost's IP address.
+- Bifrost has no link button. Press **Pair**; if the first attempt fails, press it again.
+- Bifrost passes the stream on with Hue's own Zigbee entertainment commands, so lights of other brands may not follow it.
+- Bifrost limits the frame rate to its `streaming_fps` setting and fades between frames itself. If the lights lag
+  behind the picture, lower **Smoothing** in lightmime.
+- Bifrost does not check which apps talk to it: anyone on your network can control the lights through it.
