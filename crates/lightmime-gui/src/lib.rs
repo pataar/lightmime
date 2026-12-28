@@ -20,7 +20,9 @@ use std::pin::Pin;
 use std::sync::{Arc, Mutex};
 
 use anyhow::Result;
-use gpui::{App, AppContext, Bounds, TitlebarOptions, WindowBounds, WindowHandle, px, size};
+use gpui::{
+    App, AppContext, Bounds, QuitMode, TitlebarOptions, WindowBounds, WindowHandle, px, size,
+};
 use lightmime_core::{BridgeConfig, Engine, SyncSettings};
 
 use crate::view::MainView;
@@ -127,6 +129,8 @@ pub fn run(options: Options) {
             window: None,
             has_tray,
         });
+        // gpui quits with the last window on Linux by default; this handler decides instead.
+        cx.set_quit_mode(QuitMode::Explicit);
         cx.on_window_closed(|cx, _| {
             if cx.windows().is_empty() && !cx.global::<Ui>().has_tray {
                 cx.quit();
