@@ -17,7 +17,7 @@ mod widgets;
 mod screenshots;
 
 use std::pin::Pin;
-use std::sync::{Arc, Mutex};
+use std::sync::Arc;
 
 use anyhow::Result;
 use gpui::{
@@ -37,7 +37,6 @@ pub trait Store: Send + Sync + 'static {
 
 pub struct Options {
     pub engine: Engine,
-    pub bridge: BridgeConfig,
     pub store: Arc<dyn Store>,
     /// The runtime the engine runs on; network calls from the window go there.
     pub runtime: tokio::runtime::Handle,
@@ -63,8 +62,6 @@ pub(crate) struct Shared {
     pub runtime: tokio::runtime::Handle,
     pub device_name: String,
     pub version: String,
-    /// The current bridge, kept here so a reopened window starts from it.
-    pub bridge: Arc<Mutex<BridgeConfig>>,
 }
 
 struct Ui {
@@ -80,7 +77,6 @@ impl gpui::Global for Ui {}
 pub fn run(options: Options) {
     let Options {
         engine,
-        bridge,
         store,
         runtime,
         device_name,
@@ -95,7 +91,6 @@ pub fn run(options: Options) {
         runtime: runtime.clone(),
         device_name,
         version,
-        bridge: Arc::new(Mutex::new(bridge)),
     };
 
     let (actions_tx, mut actions) = tokio::sync::mpsc::unbounded_channel();

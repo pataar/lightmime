@@ -1,4 +1,4 @@
-//! Home Assistant integration over MQTT discovery: a sync switch, sliders for
+//! Home Assistant integration over MQTT discovery: a sync switch, an area select, sliders for
 //! the live settings, and status sensors.
 
 use std::path::PathBuf;
@@ -6,7 +6,8 @@ use std::time::{Duration, Instant};
 
 use anyhow::{Context, Result, ensure};
 use lightmime_core::config::{MAX_SATURATION, MAX_SMOOTHING};
-use lightmime_core::{Engine, EngineState, Status, SyncSettings};
+use lightmime_core::hue::{Bridge, EntertainmentConfiguration};
+use lightmime_core::{BridgeConfig, Engine, EngineState, Status, SyncSettings};
 use openssl::x509::X509;
 use rumqttc::tokio_native_tls::native_tls;
 use rumqttc::{
@@ -135,6 +136,7 @@ impl MqttBridge {
         let (client, mut events) = AsyncClient::new(options, 32);
 
         let mut status_rx = self.engine.subscribe();
+        let mut bridge_rx = self.engine.subscribe_bridge();
         let mut published = Published::default();
         let mut save_pending = false;
         /* rumqttc only drains its request queue while connected, so publishing during an outage fills it and the next
@@ -202,6 +204,8 @@ impl MqttBridge {
                     let _ = tokio::time::timeout(Duration::from_secs(2), flush).await;
                     break;
                 }
+                // A change while disconnected is published by `announce`, and once more here after it.
+                Ok(()) = bridge_rx.changed(), if connected => self.publish_area(&client).await?,
                 changed = status_rx.changed() => {
                     if changed.is_err() {
                         break;
@@ -242,15 +246,6 @@ impl MqttBridge {
     /// Publish discovery configs, subscribe to commands and push current state.
     /// Runs on every (re)connect so Home Assistant restarts are handled too.
     async fn announce(&self, client: &AsyncClient) -> Result<()> {
-        let device = json!({
-            "identifiers": [format!("lightmime_{}", self.node)],
-            "name": format!("lightmime ({})", self.node),
-            "manufacturer": "lightmime",
-            "model": "Hue Entertainment screen sync",
-            "sw_version": env!("CARGO_PKG_VERSION"),
-        });
-        let availability = self.topic("availability");
-
         let mut entities: Vec<(&str, &str, Value)> = vec![
             (
                 "switch",
@@ -306,25 +301,8 @@ impl MqttBridge {
             ));
         }
 
-        for (component, key, mut config) in entities {
-            let object = config.as_object_mut().expect("entity config is an object");
-            object.insert(
-                "unique_id".into(),
-                json!(format!("lightmime_{}_{key}", self.node)),
-            );
-            object.insert(
-                "object_id".into(),
-                json!(format!("lightmime_{}_{key}", self.node)),
-            );
-            object.insert("availability_topic".into(), json!(availability));
-            object.insert("device".into(), device.clone());
-            let topic = format!(
-                "{}/{component}/lightmime_{}/{key}/config",
-                self.config.discovery_prefix, self.node
-            );
-            client
-                .publish(topic, QoS::AtLeastOnce, true, config.to_string())
-                .await?;
+        for (component, key, config) in entities {
+            self.publish_entity(client, component, key, config).await?;
         }
 
         client
@@ -338,12 +316,112 @@ impl MqttBridge {
             )
             .await?;
         client
-            .publish(availability, QoS::AtLeastOnce, true, "online")
+            .publish(self.topic("availability"), QoS::AtLeastOnce, true, "online")
             .await?;
         self.publish_settings(client).await?;
         let status = self.engine.status();
         self.publish_status(client, &status).await?;
-        self.publish_fps(client, status.fps).await
+        self.publish_fps(client, status.fps).await?;
+        self.publish_area(client).await
+    }
+
+    /// Publish one entity's discovery config, with what every entity shares added.
+    async fn publish_entity(
+        &self,
+        client: &AsyncClient,
+        component: &str,
+        key: &str,
+        mut config: Value,
+    ) -> Result<()> {
+        let object = config.as_object_mut().expect("entity config is an object");
+        let id = format!("lightmime_{}_{key}", self.node);
+        object.insert("unique_id".into(), json!(id));
+        object.insert("object_id".into(), json!(id));
+        object.insert(
+            "availability_topic".into(),
+            json!(self.topic("availability")),
+        );
+        object.insert(
+            "device".into(),
+            json!({
+                "identifiers": [format!("lightmime_{}", self.node)],
+                "name": format!("lightmime ({})", self.node),
+                "manufacturer": "lightmime",
+                "model": "Hue Entertainment screen sync",
+                "sw_version": env!("CARGO_PKG_VERSION"),
+            }),
+        );
+        let topic = format!(
+            "{}/{component}/lightmime_{}/{key}/config",
+            self.config.discovery_prefix, self.node
+        );
+        client
+            .publish(topic, QoS::AtLeastOnce, true, config.to_string())
+            .await?;
+        Ok(())
+    }
+
+    /// Publish the area select with the bridge's areas as its options, and the chosen one.
+    /// Left as it was when the bridge does not answer.
+    ///
+    /// shortcut: areas added or renamed in the Hue app show up on the next (re)connect or bridge change.
+    async fn publish_area(&self, client: &AsyncClient) -> Result<()> {
+        let bridge = self.engine.bridge();
+        let Some(areas) = list_areas(&bridge).await else {
+            return Ok(());
+        };
+        let names: Vec<&str> = areas.iter().map(|a| a.metadata.name.as_str()).collect();
+        let config = json!({
+            "name": "Area",
+            "icon": "mdi:sofa",
+            "state_topic": self.topic("area/state"),
+            "command_topic": self.topic("area/set"),
+            "options": names,
+        });
+        self.publish_entity(client, "select", "area", config)
+            .await?;
+        // Home Assistant shows "None" as unknown.
+        let chosen = areas
+            .iter()
+            .find(|a| a.id == bridge.entertainment_config_id)
+            .map_or("None", |a| a.metadata.name.as_str());
+        client
+            .publish(self.topic("area/state"), QoS::AtLeastOnce, true, chosen)
+            .await?;
+        Ok(())
+    }
+
+    /// Use the area Home Assistant chose, and keep it across restarts. The bridge watch in
+    /// [`Self::run`] publishes the new state.
+    async fn choose_area(&self, wanted: &str) {
+        let mut bridge = self.engine.bridge();
+        let Some(areas) = list_areas(&bridge).await else {
+            return;
+        };
+        // The window may have forgotten or re-paired the bridge while the areas loaded.
+        if self.engine.bridge() != bridge {
+            return;
+        }
+        let Some(area) = EntertainmentConfiguration::find(&areas, wanted) else {
+            tracing::warn!("ignoring unknown entertainment area {wanted:?}");
+            return;
+        };
+        // Choosing it again would restart a running session for nothing.
+        if area.id == bridge.entertainment_config_id {
+            return;
+        }
+        bridge.entertainment_config_id.clone_from(&area.id);
+        let result = AppConfig::update(&self.config_path, |config| {
+            config
+                .core
+                .bridge
+                .entertainment_config_id
+                .clone_from(&area.id);
+        });
+        if let Err(e) = result {
+            tracing::warn!("could not save the entertainment area: {e:#}");
+        }
+        self.engine.set_bridge(bridge);
     }
 
     /// Handle one incoming message; returns whether the settings changed and
@@ -367,6 +445,10 @@ impl MqttBridge {
             return Ok(false);
         };
 
+        if key == "area" {
+            self.choose_area(payload).await;
+            return Ok(false);
+        }
         if key == "sync" {
             match payload {
                 "ON" => self.engine.start(),
@@ -483,4 +565,20 @@ impl MqttBridge {
             tracing::warn!("could not save settings: {e:#}");
         }
     }
+}
+
+/// The bridge's entertainment areas, none when not paired; None, logged, when the bridge does not answer.
+async fn list_areas(bridge: &BridgeConfig) -> Option<Vec<EntertainmentConfiguration>> {
+    if !bridge.is_paired() {
+        return Some(Vec::new());
+    }
+    let areas = async {
+        Bridge::new(&bridge.host, &bridge.app_key)?
+            .entertainment_configurations()
+            .await
+    };
+    areas
+        .await
+        .inspect_err(|e| tracing::warn!("could not list the entertainment areas: {e:#}"))
+        .ok()
 }

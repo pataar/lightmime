@@ -61,7 +61,7 @@ packaging/linux/           metainfo, Flatpak manifest + launcher, flatpak.sh (bu
 - `lightmime-core` stays frontend-agnostic: no MQTT, CLI or GUI code there.
   Frontends interact only through `Engine` (`spawn`, `start`, `stop`, `toggle`,
   `stop_and_wait` (before exiting), `set_bridge`, `status`/`subscribe`, `settings`/`subscribe_settings`/`update_settings`,
-  `subscribe_colors`; the window draws its room map from the latter while syncing).
+  `bridge`/`subscribe_bridge`, `subscribe_colors`; the window draws its room map from the latter while syncing).
   `lightmime-gui` embeds `Engine` the same way the daemon does; with MQTT on,
   both share one engine in the `gui` process.
 - The engine is an actor on the tokio runtime; frame streaming runs on a
@@ -149,6 +149,7 @@ packaging/linux/           metainfo, Flatpak manifest + launcher, flatpak.sh (bu
 
 Topics are `<base_topic>/<node>/…` (defaults `lightmime/<hostname>`):
 `availability` (online/offline, retained, LWT), `sync/state|set` (ON/OFF),
+`area/state|set` (a `select`: area names as options, `None` when none is chosen),
 `status/state` (`idle|starting|streaming|error`), `status/attributes` (JSON:
 area, channels, error), `fps/state` (throttled to every 10 s while streaming),
 and `<slider>/state|set` for `brightness`, `smoothing`, `saturation` in percent.

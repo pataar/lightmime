@@ -236,6 +236,15 @@ pub struct EntertainmentConfiguration {
     pub channels: Vec<Channel>,
 }
 
+impl EntertainmentConfiguration {
+    /// The area with this id, or else the first one with this name, ignoring case.
+    pub fn find<'a>(areas: &'a [Self], wanted: &str) -> Option<&'a Self> {
+        areas
+            .iter()
+            .find(|a| a.id == wanted || a.metadata.name.eq_ignore_ascii_case(wanted))
+    }
+}
+
 #[derive(Debug, Clone, Default, Deserialize)]
 pub struct Metadata {
     #[serde(default)]
@@ -449,7 +458,24 @@ fn name_channels(channels: &[Channel], services: &[Owned], devices: &[Device]) -
 
 #[cfg(test)]
 mod tests {
-    use super::{Channel, Device, Owned, bridge_host, name_channels};
+    use super::{
+        Channel, Device, EntertainmentConfiguration, Metadata, Owned, bridge_host, name_channels,
+    };
+
+    #[test]
+    fn areas_are_found_by_id_or_name() {
+        let area = |id: &str, name: &str| EntertainmentConfiguration {
+            id: id.into(),
+            metadata: Metadata { name: name.into() },
+            status: String::new(),
+            channels: Vec::new(),
+        };
+        let areas = [area("a1", "TV"), area("b2", "Desk")];
+        let found = |wanted| EntertainmentConfiguration::find(&areas, wanted).map(|a| &*a.id);
+        assert_eq!(found("b2"), Some("b2"));
+        assert_eq!(found("desk"), Some("b2"));
+        assert_eq!(found("Kitchen"), None);
+    }
 
     #[test]
     fn bridge_host_takes_pasted_urls() {

@@ -1,5 +1,5 @@
 <!-- title: Home Assistant integration over MQTT - lightmime -->
-<!-- description: Control lightmime from Home Assistant: MQTT discovery adds a device with a sync switch, a status sensor and sliders for brightness, smoothing and saturation. -->
+<!-- description: Control lightmime from Home Assistant: MQTT discovery adds a device with a sync switch, an area select, a status sensor and sliders for brightness, smoothing and saturation. -->
 
 # Home Assistant
 
@@ -29,8 +29,8 @@ Both connect to the broker. Home Assistant finds a device called **lightmime (&l
 
 ## Security
 
-lightmime trusts the broker: anyone who can publish to `lightmime/<node>/+/set` can start and stop syncing and
-move the sliders, and anyone who can subscribe can read the status, including error messages. MQTT never reaches
+lightmime trusts the broker: anyone who can publish to `lightmime/<node>/+/set` can start and stop syncing, choose
+the entertainment area and move the sliders, and anyone who can subscribe can read the status, including error messages. MQTT never reaches
 the bridge keys or anything else on the machine. To keep it that way:
 
 - Give lightmime its own broker user and don't allow anonymous clients (Mosquitto 2 refuses them by default).
@@ -49,14 +49,17 @@ MQTT in only one lightmime process per machine.
 | Entity | What it does |
 |---|---|
 | `switch.lightmime_<node>_sync` | Starts and stops syncing. |
+| `select.lightmime_<node>_area` | The entertainment area to sync to; its options are the bridge's areas. |
 | `sensor.lightmime_<node>_status` | `idle`, `starting`, `streaming` or `error`. Its attributes hold the area, the number of lights and the error message. |
 | `sensor.lightmime_<node>_fps` | Frames per second sent to the bridge, updated every 10 seconds while syncing (diagnostic). |
 | `number.lightmime_<node>_brightness` | [Brightness](tuning.md), 0–100 %. |
 | `number.lightmime_<node>_smoothing` | [Smoothing](tuning.md), 0–95 %. |
 | `number.lightmime_<node>_saturation` | [Saturation](tuning.md), 0–300 %. |
 
-Slider changes from Home Assistant apply right away, show up in the window and are saved to the config file. The
-device becomes unavailable when lightmime stops.
+Slider and area changes from Home Assistant apply right away, show up in the window and are saved to the config
+file. Choosing another area while syncing restarts the sync on it. The area list is read from the bridge when
+lightmime connects to the broker, so an area added in the Hue app shows up after a restart of lightmime or Home
+Assistant. The device becomes unavailable when lightmime stops.
 
 ## Example: sync while the TV plays
 
@@ -68,6 +71,11 @@ automation:
         entity_id: media_player.living_room_pc
         to: playing
     actions:
+      - action: select.select_option
+        target:
+          entity_id: select.lightmime_htpc_area
+        data:
+          option: Living room
       - action: switch.turn_on
         target:
           entity_id: switch.lightmime_htpc_sync
@@ -91,6 +99,7 @@ For other MQTT clients: everything lives under `<base_topic>/<node>/` (default `
 |---|---|
 | `availability` | `online` or `offline` (retained; `offline` is also the last will) |
 | `sync/state`, `sync/set` | `ON` or `OFF` |
+| `area/state`, `area/set` | the area's name; `None` in `area/state` when no area is chosen |
 | `status/state` | `idle`, `starting`, `streaming` or `error` |
 | `status/attributes` | JSON: `{"area": …, "channels": …, "error": …}` |
 | `fps/state` | frames per second |
