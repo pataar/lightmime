@@ -48,7 +48,8 @@ contrib/                   example config, systemd user unit, .desktop file (sin
 assets/brand/              logo, wordmark, palette (README.md), export.sh → hicolor PNGs
 assets/icons/hicolor/      app icon `lightmime` (scalable + pixel-aligned 16/24 px drawings) and tray icon `lightmime-symbolic` (SVG)
 docs/                      Pages site: build.sh assembles site/ (landing page, CNAME, robots.txt) at /, the mdbook
-                           (book.toml, src/, theme/) at /docs/, a sitemap and redirects from old URLs; also the Flatpak repo
+                           (book.toml, src/, theme/) at /docs/, a sitemap and redirects from old URLs; also the Flatpak repo;
+                           site/hero.js draws the live hero: WebGL ride, canvas fallback; hero.webp is its first frame
 packaging/aur/             PKGBUILD for `lightmime-bin`, update.sh (version + checksums), publish.sh (push to the AUR);
                            not on the AUR yet (registration closed), so the docs do not mention it
 packaging/linux/           metainfo, Flatpak manifest + launcher, flatpak.sh (bundle), flatpak-repo.sh (site repo), apt build deps,

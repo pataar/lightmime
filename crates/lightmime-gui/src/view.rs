@@ -1475,7 +1475,8 @@ impl MainView {
         .map(String::from)
         .into();
         // Six lights around a film still: warm on the left, cool on the right. The landing page
-        // (docs/site/index.html, `.lights`) puts hover targets on these dots with these names.
+        // (docs/site/index.html) puts hover targets on these dots with these names (`.lights`), and its
+        // live hero (`.lamps`, hero.js) has the same six lights.
         self.lit = true;
         self.colors = vec![
             tests::light(0.0, 0.2, [65_535, 30_000, 8_000]),

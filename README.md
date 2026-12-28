@@ -68,10 +68,10 @@ are built for x86_64 and aarch64.
 flatpak install --user https://lightmime.pataar.nl/flatpak/lightmime.flatpakref
 ```
 
+This adds lightmime's Flatpak repository, so `flatpak update` brings new releases; the runtime comes from Flathub.
+
 A `.deb` for Debian and Ubuntu, release binaries and building from source are under [Install](https://lightmime.pataar.nl/docs/install.html). Then follow
 the [Quickstart](https://lightmime.pataar.nl/docs/quickstart.html): pair, choose an area, press Start.
-
-This adds lightmime's Flatpak repository, so `flatpak update` brings new releases; the runtime comes from Flathub.
 
 You don't need a Hue Sync Box or a Hue account: lightmime pairs with the bridge on your network. The `.deb` and the
 release tarballs need glibc 2.39 or newer; the Flatpak runs anywhere Flatpak does.

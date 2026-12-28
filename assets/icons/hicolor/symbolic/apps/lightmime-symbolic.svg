@@ -3,6 +3,6 @@
   <style id="current-color-scheme">.ColorScheme-Text { color: #2E3436; }</style>
   <g class="ColorScheme-Text" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <rect x="3.75" y="4.75" width="8.5" height="6.5" rx="1.25"/>
-    <path d="M1 6v4M15 6v4M6 1.75h4M6 14.25h4"/>
+    <path d="M1 6v4M15 6v4M6 1.75h4M8 11.25v3M5.5 14.25h5"/>
   </g>
 </svg>

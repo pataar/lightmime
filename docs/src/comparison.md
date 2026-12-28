@@ -63,6 +63,9 @@ Linux screen.
 | Install | Flatpak, binaries, crates.io | Flathub, from source with pip | Packages, binaries |
 | Licence | MIT or Apache-2.0 | MIT | MIT |
 
+lightmime is also reported to work without a Hue bridge, through [Bifrost](bridge.md#without-a-hue-bridge) and
+Zigbee2MQTT. Bifrost emulates a bridge, so the other tools may work with it too; we have not tested that.
+
 **Lumux** is the closest in scope: a GTK desktop app for Hue entertainment areas on Wayland, on Flathub. It
 processes frames in Python; its README suggests lowering the capture resolution and frame rate if CPU use is high.
 
