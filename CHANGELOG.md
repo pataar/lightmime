@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0](https://github.com/pataar/lightmime/compare/v1.1.0...v1.2.0) - 2026-12-28
+
+### Added
+
+- *(mqtt)* choose the entertainment area from Home Assistant ([#78](https://github.com/pataar/lightmime/pull/78))
+
+### Fixed
+
+- *(gui)* keep running in the tray when the window closes ([#77](https://github.com/pataar/lightmime/pull/77))
+
+### Other
+
+- describe using Bifrost instead of a Hue bridge ([#81](https://github.com/pataar/lightmime/pull/81))
+- *(deps)* bump ksni from 0.3.9 to 0.4.0 ([#86](https://github.com/pataar/lightmime/pull/86))
+- *(gui)* move from gpui-pre to gpui 0.3 ([#82](https://github.com/pataar/lightmime/pull/82))
+
 ## [1.1.0](https://github.com/pataar/lightmime/compare/v1.0.1...v1.1.0) - 2026-12-21
 
 ### Added
