@@ -5,7 +5,7 @@
 //! GPU (or a software Vulkan driver) and the fonts installed on this machine.
 
 use std::path::Path;
-use std::sync::{Arc, Mutex};
+use std::sync::Arc;
 
 use gpui::{AppContext, HeadlessAppContext, WindowAppearance, px, size};
 use lightmime_core::{BridgeConfig, Config, Engine, SyncSettings};
@@ -38,7 +38,6 @@ fn screenshots() {
         device_name: "lightmime#demo".into(),
         // Below the part of the window the screenshots show.
         version: env!("CARGO_PKG_VERSION").into(),
-        bridge: Arc::new(Mutex::new(BridgeConfig::default())),
     };
     let out = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../docs/src/images");
     std::fs::create_dir_all(&out).expect("creating docs/src/images");

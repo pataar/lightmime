@@ -28,7 +28,7 @@ An annotated example is in
 | `host` | | The bridge's IP address or hostname. |
 | `app_key` | | Application key from [pairing](bridge.md#pairing). |
 | `client_key` | | 32 hex characters from pairing; the key for the encrypted stream. |
-| `entertainment_config_id` | | The [area](bridge.md#entertainment-areas) to sync to (set by `lightmime use-area`). |
+| `entertainment_config_id` | | The [area](bridge.md#entertainment-areas) to sync to (set by `lightmime use-area`, the window or Home Assistant). |
 
 ## `[capture]`
 

@@ -118,6 +118,7 @@ pub struct Engine {
     commands: mpsc::UnboundedSender<Command>,
     status: watch::Receiver<Status>,
     settings: Arc<watch::Sender<SyncSettings>>,
+    bridge: Arc<watch::Sender<BridgeConfig>>,
     colors: watch::Receiver<Vec<(Zone, ChannelColor)>>,
 }
 
@@ -130,6 +131,7 @@ impl Engine {
         let (status_tx, status) = watch::channel(Status::default());
         let settings = Arc::new(watch::Sender::new(config.sync.clone().sanitized()));
         let (colors_tx, colors) = watch::channel(Vec::new());
+        let bridge = Arc::new(watch::Sender::new(config.bridge.clone()));
         let actor = Actor {
             config,
             restore_token_path,
@@ -147,6 +149,7 @@ impl Engine {
             commands,
             status,
             settings,
+            bridge,
             colors,
         }
     }
@@ -190,7 +193,18 @@ impl Engine {
     /// Use another bridge or entertainment area, for example after pairing
     /// from a frontend. A running session restarts with it.
     pub fn set_bridge(&self, bridge: BridgeConfig) {
+        self.bridge.send_replace(bridge.clone());
         let _ = self.commands.send(Command::SetBridge(bridge));
+    }
+
+    /// The bridge and entertainment area in use, as last given to [`Self::set_bridge`].
+    pub fn bridge(&self) -> BridgeConfig {
+        self.bridge.borrow().clone()
+    }
+
+    /// Watch bridge and area changes, including those made by another frontend.
+    pub fn subscribe_bridge(&self) -> watch::Receiver<BridgeConfig> {
+        self.bridge.subscribe()
     }
 
     pub fn settings(&self) -> SyncSettings {

@@ -38,8 +38,8 @@ Plasma, Hyprland, Sway), works on X11. No Hue Sync Box, no Hue account.
 - **Keybindings and status bars**: `lightmime toggle` and a Waybar module through `lightmime status --waybar --follow`.
   See [Hyprland and Omarchy](https://lightmime.pataar.nl/docs/hyprland.html).
 - **Headless if you like**: `lightmime run` as a [systemd user service](https://lightmime.pataar.nl/docs/background.html).
-- **Home Assistant, optionally**: turn on MQTT and lightmime appears as a device with a sync switch, a status sensor
-  and sliders. See [Home Assistant](https://lightmime.pataar.nl/docs/home-assistant.html).
+- **Home Assistant, optionally**: turn on MQTT and lightmime appears as a device with a sync switch, an area select, a
+  status sensor and sliders. See [Home Assistant](https://lightmime.pataar.nl/docs/home-assistant.html).
 - **Light on resources**: one Rust binary that scales each frame down to 64×36 pixels before touching it. While syncing
   at 30 fps it uses about 1 % of one CPU core and 69 MB of memory, most of it shared with the compositor
   ([measurement](https://lightmime.pataar.nl/docs/comparison.html#resource-use)).

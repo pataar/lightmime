@@ -7,7 +7,9 @@ use std::time::{Duration, Instant};
 
 use anyhow::{Context, Result, anyhow, bail};
 use clap::{Parser, Subcommand};
-use lightmime_core::hue::{self, Bridge, ChannelColor, EntertainmentStream};
+use lightmime_core::hue::{
+    self, Bridge, ChannelColor, EntertainmentConfiguration, EntertainmentStream,
+};
 use lightmime_core::{Engine, EngineState, Setup};
 
 use crate::settings::AppConfig;
@@ -220,9 +222,7 @@ async fn areas(config: &AppConfig) -> Result<()> {
 
 async fn use_area(config: &mut AppConfig, path: &Path, wanted: &str) -> Result<()> {
     let areas = bridge(config)?.entertainment_configurations().await?;
-    let area = areas
-        .iter()
-        .find(|a| a.id == wanted || a.metadata.name.eq_ignore_ascii_case(wanted))
+    let area = EntertainmentConfiguration::find(&areas, wanted)
         .ok_or_else(|| anyhow!("no entertainment area called {wanted:?}; see `lightmime areas`"))?;
     config
         .core
@@ -371,7 +371,6 @@ async fn run(
         Frontend::Gui { hidden } => {
             let options = lightmime_gui::Options {
                 engine: engine.clone(),
-                bridge: config.core.bridge.clone(),
                 store: std::sync::Arc::new(settings::FileStore(config_path)),
                 runtime: tokio::runtime::Handle::current(),
                 device_name: device_name(),

@@ -134,7 +134,7 @@ pub struct MainView {
 
 impl MainView {
     pub fn new(shared: Shared, window: &mut Window, cx: &mut Context<Self>) -> Self {
-        let bridge = shared.bridge.lock().map_or_default(|b| b.clone());
+        let bridge = shared.engine.bridge();
         let host_text = bridge.host.clone();
         let host = cx.new(|cx| TextInput::new(host_text, "e.g. 192.168.1.20", cx));
         cx.observe_window_appearance(window, |_, _, cx| cx.notify())
@@ -149,6 +149,15 @@ impl MainView {
             cx,
             |this, s| {
                 this.settings = s;
+            },
+        );
+        // Home Assistant can choose another area.
+        let bridge_watcher = watch(
+            shared.engine.subscribe_bridge(),
+            Duration::ZERO,
+            cx,
+            |this, b| {
+                this.bridge = b;
             },
         );
         let colors_watcher = watch(
@@ -181,7 +190,12 @@ impl MainView {
             lit: false,
             slider_bounds: Default::default(),
             save_settings: None,
-            _watchers: vec![status_watcher, settings_watcher, colors_watcher],
+            _watchers: vec![
+                bridge_watcher,
+                colors_watcher,
+                settings_watcher,
+                status_watcher,
+            ],
             shared,
         };
         if view.bridge.is_paired() {
@@ -218,9 +232,6 @@ impl MainView {
     fn set_bridge(&mut self, bridge: BridgeConfig) {
         if let Err(e) = self.shared.store.save_bridge(&bridge) {
             self.notice = Some(format!("Could not save the settings: {e:#}"));
-        }
-        if let Ok(mut shared) = self.shared.bridge.lock() {
-            *shared = bridge.clone();
         }
         self.shared.engine.set_bridge(bridge.clone());
         self.bridge = bridge;
