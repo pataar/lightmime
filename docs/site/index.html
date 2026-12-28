@@ -104,7 +104,8 @@ h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); margin: 0 0 0.5rem; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 16px; top: 16px; padding: 8px 12px; background: var(--surface); z-index: 10; }
 
-header.top { padding: 20px 0; }
+/* The header lies on the hero, which is dark in both themes. */
+header.top { position: absolute; inset: 0 0 auto; z-index: 2; padding: 20px 0; color-scheme: dark; color: var(--fg); }
 header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 header.top nav { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
 header.top nav a { color: var(--fg); text-decoration: none; font-weight: 500; }
@@ -131,10 +132,22 @@ header.top nav a:hover { color: var(--accent); }
     :root:not([data-theme]) .theme-toggle .sun { display: block; }
 }
 
-.hero { padding: 48px 0 80px; overflow: hidden; }
-/* Top-aligned: centred next to the tall window, the headline and buttons would start below a laptop's fold. */
-.hero .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: start; }
-.hero .copy { padding-top: 32px; }
+/* A dark room in both themes, like the top of the app's window: light needs darkness to show. */
+.hero { position: relative; isolation: isolate; padding: 132px 0 112px; overflow: hidden; color-scheme: dark; color: var(--fg); background: #0a0b15; }
+/* hero.js paints the lights' glow here; until then these gradients match the still's first frame. */
+.wall {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(32% 45% at 70% 32%, rgb(60 125 250 / 0.6), transparent), radial-gradient(28% 40% at 88% 50%, rgb(60 125 230 / 0.4), transparent);
+}
+.hero .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 72px; align-items: center; }
+.hero .lead { color: #e2e3f4; }
+.hero .kicker { color: #d3c9ff; }
+.hero .release, .hero .release a { color: #c9cae0; }
+.hero .button:not(.primary) { background: rgb(20 21 42 / 0.7); }
 .kicker { margin: 0 0 12px; color: var(--accent); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .hero .headline { font-size: clamp(2.3rem, 6vw, 3.8rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 1rem; }
 .trust { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 0; margin: 28px 0 0; font-weight: 500; }
@@ -142,8 +155,9 @@ header.top nav a:hover { color: var(--accent); }
 .trust svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .release { margin: 20px 0 0; color: var(--muted); font-size: 0.95rem; }
 .release a { color: var(--muted); }
+/* hero.js sets --light-0…5, so the words take the colours of the lights. */
 .hero .headline span {
-    background: var(--spectrum);
+    background: linear-gradient(90deg, var(--light-0, #6ca5ff), var(--light-2, #8db4ff) 35%, var(--light-3, #7cabff) 68%, var(--light-4, #7cc0ff));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -162,6 +176,59 @@ header.top nav a:hover { color: var(--accent); }
 /* A shade darker than the brand violet: white on #7c5cff misses WCAG AA's 4.5:1. */
 .button.primary { background: #6c4cf0; border-color: #6c4cf0; color: #fff; }
 .button:hover { filter: brightness(1.08); }
+.demo { min-width: 0; }
+.monitor { position: relative; border: 8px solid #000; border-radius: 14px; box-shadow: 0 0 0 1px #2c2d4a, 0 30px 80px rgb(0 0 0 / 0.55); }
+.monitor img { width: 100%; aspect-ratio: 16 / 9; border-radius: 6px; }
+.monitor canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 6px; touch-action: pan-y; }
+.lamps { list-style: none; margin: 0; padding: 0; }
+.lamps li {
+    position: absolute;
+    left: calc(var(--x) * 100%);
+    top: calc(var(--y) * 100%);
+    width: 24px;
+    height: 24px;
+    translate: -50% -50%;
+    border: 4px solid #0a0b15;
+    border-radius: 50%;
+    background: var(--color);
+    box-shadow: 0 0 26px 5px var(--color);
+}
+/* Without hero.js these do nothing; hidden this way they keep their space, so the page does not jump. */
+.demo:not(.ready) :is(.controls, .hint) { visibility: hidden; }
+.controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 36px; }
+.controls button {
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: rgb(20 21 42 / 0.8);
+    color: var(--fg);
+    cursor: pointer;
+}
+.controls button:hover { border-color: #7c5cff; }
+.controls button[aria-pressed="true"] { border-color: #b3a2ff; background: #2b2752; }
+.controls button:focus-visible { outline: 3px solid #b3a2ff; outline-offset: 2px; }
+.controls .sync { min-width: 7.5rem; margin-left: 12px; }
+.hint { margin: 12px 0 0; color: #c9cae0; font-size: 0.9rem; text-align: center; }
+@media (hover: none) { .hint { display: none; } }
+
+/* The page slides over the room, the way the panel does in the app, and catches some of its light. */
+.sheet { position: relative; margin-top: -32px; border-radius: 32px 32px 0 0; background: var(--bg); }
+.spill {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 260px;
+    border-radius: 32px 32px 0 0;
+    opacity: 0.32;
+    background: linear-gradient(90deg, transparent 8%, var(--light-1, transparent) 45%, var(--light-2, transparent) 62%, var(--light-5, transparent) 92%);
+    mask-image: linear-gradient(#000, transparent);
+    pointer-events: none;
+}
+.window { position: relative; overflow: clip; }
+.window .wrap { display: grid; grid-template-columns: 1fr 440px; gap: 64px; align-items: center; }
+
 /* 440 px is the window's own width: the 2× render then maps to whole device pixels and stays sharp. */
 .shot { position: relative; justify-self: center; max-width: 440px; }
 /* The glow behind the window is the point of the app: the screen's colours on the wall. */
@@ -171,7 +238,7 @@ header.top nav a:hover { color: var(--accent); }
     inset: 8% -18%;
     background: var(--spectrum);
     filter: blur(70px);
-    opacity: 0.55;
+    opacity: 0.3;
     border-radius: 50%;
     z-index: -1;
 }
@@ -191,7 +258,7 @@ header.top nav a:hover { color: var(--accent); }
     outline-offset: 0;
 }
 .lights li:hover, .lights li:focus-visible { background: rgba(255, 255, 255, 0.25); }
-.lights span {
+.lights span, .lamps span {
     position: absolute;
     bottom: calc(100% + 4px);
     left: 50%;
@@ -208,7 +275,7 @@ header.top nav a:hover { color: var(--accent); }
     pointer-events: none;
     transition: opacity 0.12s;
 }
-.lights li:hover span, .lights li:focus span { opacity: 1; }
+:is(.lights, .lamps) li:is(:hover, :focus) span { opacity: 1; }
 
 section { padding: 72px 0; }
 section.alt { background: var(--surface-raised); }
@@ -436,9 +503,10 @@ footer a { color: var(--muted); }
     .pipeline::before { top: 0; bottom: 0; left: 21px; right: auto; width: 2px; height: auto; }
     .stage .icon { position: absolute; left: -64px; top: 0; }
     .stage .step { margin-top: 0; }
-    .hero { padding-top: 24px; }
-    .hero .copy { padding-top: 0; }
-    .hero .wrap { grid-template-columns: 1fr; }
+    .hero { padding: 104px 0 80px; }
+    .wall { background: radial-gradient(70% 25% at 50% 72%, rgb(60 125 250 / 0.5), transparent); }
+    .hero .wrap, .window .wrap { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+    .demo { padding: 0 12px; }
     .shot { max-width: 300px; }
     header.top nav .optional { display: none; }
 }
@@ -450,10 +518,7 @@ footer a { color: var(--muted); }
 <header class="top">
     <div class="wrap">
         <a class="logo" href="/" aria-label="lightmime home">
-            <picture>
-                <source media="(prefers-color-scheme: dark)" srcset="/docs/logo-dark.svg">
-                <img src="/docs/logo.svg" alt="lightmime" width="146" height="34">
-            </picture>
+            <img src="/docs/logo-dark.svg" alt="lightmime" width="146" height="34">
         </a>
         <nav aria-label="Main">
             <a class="optional" href="#features">Features</a>
@@ -471,6 +536,7 @@ footer a { color: var(--muted); }
 
 <main id="main">
     <section class="hero">
+        <canvas class="wall" aria-hidden="true"></canvas>
         <div class="wrap">
             <div class="copy">
                 <h1 class="kicker">Philips Hue screen sync for Linux</h1>
@@ -496,12 +562,47 @@ footer a { color: var(--muted); }
                     x86_64 and aarch64
                 </p>
             </div>
+            <div class="demo">
+                <div class="monitor">
+                    <img src="/hero.webp" width="640" height="360" fetchpriority="high"
+                        alt="A mine cart ride through the snow on a screen, with six lights around it in the colours of the picture">
+                    <canvas width="640" height="360" aria-hidden="true"></canvas>
+                    <ul class="lamps" aria-label="The lights around the screen">
+                        <li tabindex="0" style="--x: 0; --y: 0.2; --color: #167bf7"><span>Floor lamp left</span></li>
+                        <li tabindex="0" style="--x: 0; --y: 0.75; --color: #9abdfb"><span>Hue Play left</span></li>
+                        <li tabindex="0" style="--x: 0.35; --y: 0; --color: #4786fa"><span>TV lightstrip (1/2)</span></li>
+                        <li tabindex="0" style="--x: 0.7; --y: 0; --color: #3077f9"><span>TV lightstrip (2/2)</span></li>
+                        <li tabindex="0" style="--x: 1; --y: 0.3; --color: #2d8deb"><span>Floor lamp right</span></li>
+                        <li tabindex="0" style="--x: 1; --y: 0.8; --color: #83b1ff"><span>Hue Play right</span></li>
+                    </ul>
+                </div>
+                <div class="controls">
+                    <button type="button" data-scene="ride" aria-pressed="true">Mine cart</button>
+                    <button type="button" data-scene="city" aria-pressed="false">Neon city</button>
+                    <button type="button" data-scene="aurora" aria-pressed="false">Aurora</button>
+                    <button type="button" class="sync">Stop sync</button>
+                </div>
+                <p class="hint">Move your pointer over the screen to add light.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="sheet">
+    <div class="spill" aria-hidden="true"></div>
+    <section class="window">
+        <div class="wrap">
+            <div>
+                <h2>One small window</h2>
+                <p class="lead">
+                    Pick an entertainment area and press start. The room map shows the colour of every light, live.
+                </p>
+            </div>
             <div class="shot">
                 <picture>
                     <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="/docs/images/window-dark.webp">
                     <source media="(prefers-color-scheme: dark)" srcset="/docs/images/window-dark.png">
                     <source type="image/webp" srcset="/docs/images/window-light.webp">
-                    <img src="/docs/images/window-light.png" width="440" height="700" fetchpriority="high"
+                    <img src="/docs/images/window-light.png" width="440" height="700" loading="lazy"
                         alt="The lightmime window while syncing to a Hue entertainment area with six lights">
                 </picture>
                 <ul class="lights" aria-label="The lights in the screenshot">
@@ -781,6 +882,7 @@ footer a { color: var(--muted); }
             </div>
         </div>
     </section>
+    </div>
 </main>
 
 <footer>
@@ -796,6 +898,7 @@ footer a { color: var(--muted); }
         </nav>
     </div>
 </footer>
+<script src="/hero.js" defer></script>
 <script>
 const root = document.documentElement;
 const darkSources = document.querySelectorAll('source[media="(prefers-color-scheme: dark)"]');
