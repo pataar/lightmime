@@ -10,6 +10,10 @@
 const WIDTH = 640, HEIGHT = 360, TURN = Math.PI * 2;
 const FIRST_FRAME = 4, SCENE_SECONDS = 10;
 const RIDE_SPEED = 6, RIDE_LOOP = 63;
+// The ride's resolution, step by step. After the last step the flat ride takes over.
+const RIDE_SCALES = [1, 0.7, 0.5];
+// A frame may take 33 ms at 30 frames a second. Step down early, but keep the last step as long as it is fluid.
+const SLOW_FRAME_MS = [20, 20, 30], FRAMES_TO_JUDGE = 8;
 const ROOM_COLOR = "#0a0b15", IDLE_LIGHT = [120, 84, 52];
 
 const room = document.querySelector(".hero");
@@ -265,6 +269,12 @@ function createRideShader() {
     // With this extension the driver compiles in the background; asking for the result early would block the page.
     const parallel = gl.getExtension("KHR_parallel_shader_compile");
     let uniforms = null, failed = false, firstFrame = null;
+    function resize(scale) {
+        surface.width = Math.round(WIDTH * scale);
+        surface.height = Math.round(HEIGHT * scale);
+        gl.viewport(0, 0, surface.width, surface.height);
+        gl.uniform2f(uniforms.size, surface.width, surface.height);
+    }
     function finish() {
         if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
             failed = true;
@@ -275,8 +285,8 @@ function createRideShader() {
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
         gl.enableVertexAttribArray(0);
         gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-        gl.uniform2f(gl.getUniformLocation(program, "R"), WIDTH, HEIGHT);
-        uniforms = { distance: gl.getUniformLocation(program, "S"), time: gl.getUniformLocation(program, "T") };
+        uniforms = { size: gl.getUniformLocation(program, "R"), distance: gl.getUniformLocation(program, "S"), time: gl.getUniformLocation(program, "T") };
+        resize(1);
         // The GPU does the rest of its preparation for the first frame. Reading that frame too early would block the
         // page, so draw one that nobody sees and wait for it.
         gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -285,6 +295,7 @@ function createRideShader() {
     }
     return {
         surface,
+        resize,
         /** True when `draw` no longer has to wait, or when it can only fail. */
         ready() {
             if (failed || gl.isContextLost()) return true;
@@ -308,6 +319,21 @@ function createRideShader() {
 }
 let rideShader = null;
 
+let rideScale = 0, rideTimes = [];
+
+/** Makes the ride lighter when it is too slow here. It never goes back up, or the picture would keep changing. */
+function judgeRide(milliseconds) {
+    rideTimes.push(milliseconds);
+    if (rideTimes.length < FRAMES_TO_JUDGE) return;
+    // The median, so one hiccup elsewhere in the browser does not count.
+    const typical = rideTimes.sort((a, b) => a - b)[FRAMES_TO_JUDGE / 2];
+    rideTimes = [];
+    if (typical <= SLOW_FRAME_MS[rideScale]) return;
+    rideScale++;
+    if (rideScale < RIDE_SCALES.length) rideShader.resize(RIDE_SCALES[rideScale]);
+    else rideShader = null;
+}
+
 function embers(time, count) {
     for (let i = 0; i < count; i++) {
         const x = wrap(hash(i) * WIDTH + 30 * Math.sin(time * 2 + i), WIDTH);
@@ -330,7 +356,7 @@ function snowfall(time, centerX, centerY, nearest = 0) {
 function rideInDepth(time) {
     const distance = wrap((time - FIRST_FRAME) * RIDE_SPEED, RIDE_LOOP);
     if (!rideShader?.draw(distance, time)) return false;
-    scene.drawImage(rideShader.surface, 0, 0);
+    scene.drawImage(rideShader.surface, 0, 0, WIDTH, HEIGHT);
     if (distance < 17 || distance > 62) snowfall(time, WIDTH / 2, 165);
     if (distance > 32 && distance < 57) embers(time, 45);
     return true;
@@ -692,7 +718,10 @@ function loop(now) {
     } else if (now > state.settledAt && !state.pointer) {
         return;
     }
+    const startedAt = performance.now();
     draw(elapsed, now);
+    // The lights read the picture back, so this includes the GPU's time.
+    if (rideShader && state.scene === "ride") judgeRide(performance.now() - startedAt);
 }
 
 const labelSync = () => { syncButton.textContent = state.playing ? "Stop sync" : "Start sync"; };
