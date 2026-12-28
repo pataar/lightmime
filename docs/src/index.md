@@ -31,7 +31,8 @@ Start with the [Quickstart](quickstart.md).
 ## What you need
 
 - A Hue bridge (the square, second-generation one) with an
-  [entertainment area](bridge.md#entertainment-areas) set up in the Hue app.
+  [entertainment area](bridge.md#entertainment-areas) set up in the Hue app, or
+  [Bifrost](bridge.md#without-a-hue-bridge) in its place.
 - A Linux desktop with PipeWire and `xdg-desktop-portal` with a backend that offers screen casting
   (`xdg-desktop-portal-kde`, `-gnome`, `-wlr`, `-hyprland` and others). Most current desktops have both.
 

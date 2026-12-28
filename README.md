@@ -58,7 +58,8 @@ desktop-specific; these are the backends for the common desktops:
 | X11 sessions | the desktop's portal, when it offers screen casting |
 
 On the Hue side you need a bridge (the square, second-generation one) with an
-[entertainment area](https://lightmime.pataar.nl/docs/bridge.html#entertainment-areas) set up in the Hue app. Releases
+[entertainment area](https://lightmime.pataar.nl/docs/bridge.html#entertainment-areas) set up in the Hue app, or
+[Bifrost](https://lightmime.pataar.nl/docs/bridge.html#without-a-hue-bridge) in its place. Releases
 are built for x86_64 and aarch64.
 
 ## Install

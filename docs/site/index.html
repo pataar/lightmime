@@ -42,7 +42,7 @@ try { const theme = localStorage.getItem("theme"); if (theme) document.documentE
   "applicationSubCategory": "Ambient lighting",
   "operatingSystem": "Linux",
   "processorRequirements": "x86_64 or aarch64",
-  "softwareRequirements": "PipeWire and xdg-desktop-portal with a ScreenCast backend; a Philips Hue bridge with an entertainment area",
+  "softwareRequirements": "PipeWire and xdg-desktop-portal with a ScreenCast backend; a Philips Hue bridge (or Bifrost) with an entertainment area",
   "featureList": [
     "Syncs the lights of a Philips Hue entertainment area with the screen",
     "Streams over the Hue Entertainment API (DTLS)",
@@ -646,7 +646,7 @@ footer a { color: var(--muted); }
             </div>
             <h3>What you need</h3>
             <ul class="requirements">
-                <li>A Philips Hue bridge (the square, second-generation one) with an entertainment area set up in the Hue app.</li>
+                <li>A Philips Hue bridge (the square, second-generation one) with an entertainment area set up in the Hue app, or <a href="/docs/bridge.html#without-a-hue-bridge">Bifrost</a> in its place.</li>
                 <li>A Linux desktop with PipeWire and <code>xdg-desktop-portal</code> with a screen-casting backend. Most current desktops have both: GNOME, KDE Plasma, Sway, Hyprland and other wlroots compositors, and X11.</li>
                 <li>No Hue Sync Box and no Hue account: lightmime pairs with the bridge on your network.</li>
             </ul>
@@ -735,7 +735,8 @@ footer a { color: var(--muted); }
                     <h3>What do I need from Philips Hue?</h3>
                     <p>A Hue bridge (the square, second-generation one) and colour-capable Hue lights in an
                         <a href="/docs/bridge.html#entertainment-areas">entertainment area</a>, set up in the Hue app.
-                        No Hue Sync Box and no Hue account.</p>
+                        No Hue Sync Box and no Hue account. Without a bridge, lightmime is
+                        <a href="/docs/bridge.html#without-a-hue-bridge">reported to work</a> with Bifrost and Zigbee2MQTT.</p>
                 </article>
                 <article>
                     <h3>Does it send anything to the internet?</h3>
