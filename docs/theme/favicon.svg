@@ -1,17 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
   <title>lightmime</title>
   <defs>
-    <!-- Fire meets ice in a short step: a long blend between orange and blue turns grey. -->
-    <linearGradient id="spectrum">
-      <stop offset="0" stop-color="#FF4A1C"/>
-      <stop offset="0.44" stop-color="#FFA94D"/>
-      <stop offset="0.56" stop-color="#7CC6FF"/>
-      <stop offset="1" stop-color="#1F63FF"/>
+    <!-- One gradient across the tile, so the glow has the colour of the screen's edge next to it. -->
+    <linearGradient id="spectrum" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="216" y2="0">
+      <stop offset="0" stop-color="#FF7A3D"/>
+      <stop offset="0.35" stop-color="#F0479B"/>
+      <stop offset="0.68" stop-color="#7C5CFF"/>
+      <stop offset="1" stop-color="#22C7E8"/>
     </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="wide-glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <clipPath id="tile">
+      <rect x="8" y="8" width="240" height="240" rx="56"/>
+    </clipPath>
   </defs>
-  <!-- the wall behind the screen: the screen's colours, softer -->
-  <rect x="8" y="8" width="240" height="240" rx="56" fill="#0C0D18"/>
-  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#spectrum)" opacity="0.72"/>
-  <rect x="44" y="68" width="168" height="120" rx="28" fill="#0C0D18"/>
-  <rect x="64" y="88" width="128" height="80" rx="10" fill="url(#spectrum)"/>
+  <!-- An even tile: one that is lighter at the top makes the screen look off-centre. -->
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="#12131D"/>
+  <g clip-path="url(#tile)">
+    <!-- the light the screen casts on the wall behind it -->
+    <rect x="30" y="58" width="196" height="140" rx="40" fill="url(#spectrum)" filter="url(#wide-glow)"/>
+    <rect x="44" y="72" width="168" height="112" rx="26" fill="url(#spectrum)" opacity="0.9" filter="url(#glow)"/>
+  </g>
+  <!-- the stand; the screen itself stays in the middle of the tile -->
+  <path d="M116 176h24v22h22a6 6 0 0 1 0 12H94a6 6 0 0 1 0-12h22z" fill="#08090F"/>
+  <rect x="48" y="76" width="160" height="104" rx="18" fill="#08090F"/>
+  <rect x="57" y="85" width="142" height="86" rx="10" fill="url(#spectrum)"/>
+  <!-- keeps the tile visible on a dark desktop -->
+  <rect x="9.5" y="9.5" width="237" height="237" rx="54.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="3"/>
 </svg>

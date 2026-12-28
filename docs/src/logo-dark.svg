@@ -1,24 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="256" viewBox="0 0 1100 256">
   <title>lightmime</title>
   <defs>
-    <!-- Fire meets ice in a short step: a long blend between orange and blue turns grey. -->
-    <linearGradient id="spectrum">
-      <stop offset="0" stop-color="#FF4A1C"/>
-      <stop offset="0.44" stop-color="#FFA94D"/>
-      <stop offset="0.56" stop-color="#7CC6FF"/>
-      <stop offset="1" stop-color="#1F63FF"/>
+    <!-- One gradient across the tile, so the glow has the colour of the screen's edge next to it. -->
+    <linearGradient id="spectrum" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="216" y2="0">
+      <stop offset="0" stop-color="#FF7A3D"/>
+      <stop offset="0.35" stop-color="#F0479B"/>
+      <stop offset="0.68" stop-color="#7C5CFF"/>
+      <stop offset="1" stop-color="#22C7E8"/>
     </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="wide-glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <clipPath id="tile">
+      <rect x="8" y="8" width="240" height="240" rx="56"/>
+    </clipPath>
   </defs>
-  <!-- the light on the wall: the screen's colours, softer -->
-  <rect x="28" y="60" width="200" height="136" rx="36" fill="none" stroke="url(#spectrum)" stroke-width="24" opacity="0.6"/>
-  <rect x="56" y="88" width="144" height="80" rx="8" fill="url(#spectrum)"/>
+  <!-- An even tile: one that is lighter at the top makes the screen look off-centre. -->
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="#12131D"/>
+  <g clip-path="url(#tile)">
+    <!-- the light the screen casts on the wall behind it -->
+    <rect x="30" y="58" width="196" height="140" rx="40" fill="url(#spectrum)" filter="url(#wide-glow)"/>
+    <rect x="44" y="72" width="168" height="112" rx="26" fill="url(#spectrum)" opacity="0.9" filter="url(#glow)"/>
+  </g>
+  <!-- the stand; the screen itself stays in the middle of the tile -->
+  <path d="M116 176h24v22h22a6 6 0 0 1 0 12H94a6 6 0 0 1 0-12h22z" fill="#08090F"/>
+  <rect x="48" y="76" width="160" height="104" rx="18" fill="#08090F"/>
+  <rect x="57" y="85" width="142" height="86" rx="10" fill="url(#spectrum)"/>
+  <!-- keeps the tile visible on a dark desktop -->
+  <rect x="9.5" y="9.5" width="237" height="237" rx="54.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="3"/>
   <!-- wordmark: monoline strokes, x-height 40, stroke 9, scaled 1.8x -->
   <g transform="translate(300 52) scale(1.8)">
     <g fill="none" stroke="#F4F2FF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
       <path d="M0 0V64 M20 24V64 M80 44V68A20 20 0 0 1 60 88H50 M100 0V64M100 44A20 20 0 0 1 140 44V64 M160 8V52A12 12 0 0 0 172 64H178M150 24H176 M194 64V40A16 16 0 0 1 226 40V64M226 40A16 16 0 0 1 258 40V64 M278 24V64 M298 64V40A16 16 0 0 1 330 40V64M330 40A16 16 0 0 1 362 40V64 M382 44H422A20 20 0 1 0 416.1 58.1"/>
       <circle cx="60" cy="44" r="20"/>
     </g>
-    <circle cx="20" cy="8" r="6.5" fill="#F4F2FF"/>
-    <circle cx="278" cy="8" r="6.5" fill="#F4F2FF"/>
+    <circle cx="20" cy="8" r="6.5" fill="#FF7A3D"/>
+    <circle cx="278" cy="8" r="6.5" fill="#22C7E8"/>
   </g>
 </svg>
